@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 vs 인도 식사 예절</title>
+<style>
+:root{--bg:#fff8e7;--ink:#2b2b2b;--kr:#2f6fed;--in:#ff8a1f;--ok:#2e9e5b;--no:#e0474c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);font-size:22px;line-height:1.7}
+section{min-height:100vh;padding:48px 24px;max-width:820px;margin:auto}
+h1{font-size:52px;line-height:1.25;margin:.3em 0}
+h2{font-size:36px;margin:0 0 .5em}
+.hero{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero .emoji{font-size:80px}
+.kr h2{color:var(--kr)}.in h2{color:var(--in)}
+ul{padding-left:1.2em}li{margin-bottom:.8em}
+.card{background:#fff;border-radius:20px;padding:20px 28px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+button{font:inherit;font-size:22px;padding:12px 22px;margin:6px 6px 6px 0;border:3px solid var(--kr);background:#fff;border-radius:14px;cursor:pointer}
+button:hover{background:#eef3ff}
+.q{margin-bottom:28px}
+.fb{font-weight:bold;min-height:1.7em}
+.good{color:var(--ok)}.bad{color:var(--no)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="emoji">🥢 🍛</div>
+  <h1>한국 🇰🇷 vs 인도 🇮🇳<br>식사 예절 대결!</h1>
+  <p>서로 다른 식사 예절, 같이 알아볼까요?</p>
+</section>
+
+<section class="kr">
+  <h2>🇰🇷 한국의 식사 예절</h2>
+  <div class="card"><ul>
+    <li>어른이 먼저 수저를 든 다음에 먹기 시작해요.</li>
+    <li>밥그릇은 상에 두고 숟가락으로 먹어요.</li>
+    <li>수저는 밥그릇 위에 걸쳐 두거나 밥에 꽂아 두지 않아요.</li>
+    <li>음식을 입에 넣은 채 말하지 않고, 천천히 먹어요.</li>
+  </ul></div>
+</section>
+
+<section class="in">
+  <h2>🇮🇳 인도의 식사 예절</h2>
+  <div class="card"><ul>
+    <li>손으로 먹는 경우가 많아요. 먹기 전에 손을 깨끗이 씻어요.</li>
+    <li>음식을 먹고 건네는 데는 오른손을 써요. 왼손은 부정하다고 여겨요.</li>
+    <li>난(빵)을 손으로 뜯어 카레를 찍어 먹어요.</li>
+    <li>음식을 남기지 않고, 손님에게 먼저 권하는 문화가 있어요.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>🤔 닮은 점과 다른 점 퀴즈</h2>
+  <div class="card" id="quiz"></div>
+</section>
+
+<script>
+const Q=[
+ {t:"손으로 직접 음식을 먹는 것이 흔한 나라는?",o:["한국","인도"],a:1,e:"인도에서는 손으로 먹는 경우가 많아요."},
+ {t:"어른이 먼저 먹기 시작하길 기다리는 예절이 있는 나라는?",o:["한국","인도"],a:0,e:"한국은 어른이 먼저 수저를 들어요."},
+ {t:"두 나라의 닮은 점은?",o:["식사 전에 손을 깨끗이 해요","둘 다 젓가락만 써요"],a:0,e:"인도는 손으로 먹기 때문에 특히 손을 씻고, 한국도 깨끗한 손으로 식사해요. 둘 다 음식과 함께하는 사람을 존중해요."}
+];
+const box=document.getElementById('quiz');
+Q.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML='<b>Q'+(i+1)+'. '+q.t+'</b><br>';
+  const fb=document.createElement('div');fb.className='fb';
+  q.o.forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;
+    b.onclick=()=>{const ok=j===q.a;fb.className='fb '+(ok?'good':'bad');fb.textContent=(ok?'⭕ 정답! ':'❌ 아쉬워요! ')+q.e};
+    d.appendChild(b)});
+  d.appendChild(fb);box.appendChild(d);
+});
+</script>
+</body>
+</html>
