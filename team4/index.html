@@ -10,15 +10,17 @@
 body{margin:0;background:radial-gradient(circle at 50% 0,#3a2518,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;min-height:100vh}
 main{max-width:860px;margin:0 auto;padding:16px}
 h1{font-size:1.5rem;margin:6px 0 2px}
+h2{font-size:1.05rem;margin:0 0 8px}
 .sub{color:var(--sub);margin:0 0 12px;font-size:.95rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .stage{text-align:center}
-.icon{font-size:5rem;line-height:1.1;transition:transform .2s}
+.icon{width:170px;height:120px;margin:0 auto;transition:transform .2s}
+.icon svg{width:100%;height:100%}
 .icon.pop{animation:pop .5s}
 .icon.shake{animation:shake .4s}
-@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .lv{font-size:1.1rem;color:var(--fire);font-weight:700}
 .name{font-size:1.3rem;font-weight:800;margin:2px 0}
@@ -28,34 +30,40 @@ h1{font-size:1.5rem;margin:6px 0 2px}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 14px;font-weight:700;color:#201208;background:var(--gold);flex:1;min-width:120px}
 button.alt{background:#5a4535;color:var(--ink)}
 button:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible{outline:3px solid #fff}
+button:focus-visible,a:focus-visible{outline:3px solid #fff}
 .stat{display:flex;justify-content:space-between;color:var(--sub);margin:4px 0}
 .stat b{color:var(--ink)}
 #msg{min-height:3.2em;margin:10px 0 0;font-weight:700}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
-.hist h2,.codex h2{font-size:1.05rem;margin:0 0 8px}
 #info{line-height:1.6}
-#info small{color:var(--sub)}
 .codex ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .codex li{display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;background:#1f1812;color:#7d6a57;font-size:.92rem}
 .codex li.on{color:var(--ink);background:#33261c}
 .codex li .t{flex:1}
 .codex li em{font-style:normal;color:var(--sub);font-size:.8rem}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px;background:#1f1812;border-radius:8px;margin-bottom:6px;flex-wrap:wrap}
+.mrow .mn{flex:1;min-width:110px;font-weight:700}
+.mrow .mp{color:var(--gold);min-width:90px}
+.mrow button{flex:none;min-width:0;padding:8px 12px}
+.up{color:var(--bad)}.down{color:#7fb7ff}
+#src a{color:#8ec7ff}
+#src h3{margin:12px 0 2px;font-size:.98rem;color:var(--gold)}
+#src p{margin:0 0 4px;color:var(--sub)}
 .note{color:var(--sub);font-size:.82rem;margin-top:14px;text-align:center}
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .modal.show{display:flex}
-.modal .box{background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:20px;max-width:440px;text-align:center}
+.modal .box{background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:20px;max-width:440px;width:100%;text-align:center}
 </style>
 </head>
 <body>
 <main>
   <h1>🔥 화약 무기 강화하기</h1>
-  <p class="sub">칼 한 자루에서 시작해 화약 무기의 역사를 단계별로 강화하며 배워 보세요. (게임 속 가상 강화이며 실제 제작법은 다루지 않습니다.)</p>
+  <p class="sub">화약에서 시작해 실제 화약 무기 이름을 따라 강화하며 변천사를 배워 보세요. (게임 속 가상 강화이며 실제 제작법은 다루지 않습니다.)</p>
 
   <div class="grid">
     <section class="card stage">
       <div class="lv" id="lv">+0</div>
-      <div class="icon" id="icon">🗡️</div>
+      <div class="icon" id="icon"></div>
       <div class="name" id="name"></div>
       <div class="bar"><i id="bar"></i></div>
       <div class="stat"><span>💰 금화</span><b id="gold">0</b></div>
@@ -63,7 +71,7 @@ button:focus-visible{outline:3px solid #fff}
       <div class="stat"><span>성공 확률</span><b id="rate">0%</b></div>
       <div class="stat"><span>실패 시</span><b id="risk"></b></div>
       <div class="row" style="margin-top:10px">
-        <button id="work" class="alt">🔨 대장간 일하기 (+금화)</button>
+        <button id="mk" class="alt">🛒 무기 시장 열기</button>
         <button id="up">⚒️ 강화하기</button>
       </div>
       <div class="row" style="margin-top:8px">
@@ -73,15 +81,28 @@ button:focus-visible{outline:3px solid #fff}
       <p id="msg" aria-live="polite"></p>
     </section>
 
-    <section class="card hist">
+    <section class="card">
       <h2>📜 이 단계의 역사</h2>
       <div id="info"></div>
+      <p style="margin:10px 0 0;font-size:.88rem;color:var(--sub)" id="infosrc"></p>
     </section>
   </div>
+
+  <section class="card" id="market" style="margin-top:12px;display:none">
+    <h2>🛒 화약 무기 시장 <button id="mr" class="alt" style="flex:none;min-width:0;padding:6px 10px;margin-left:8px">시세 갱신</button></h2>
+    <p class="sub" style="margin:0 0 8px">싸게 사서 비싸게 팔아 금화를 벌어요. 시세는 오르내립니다. (게임 속 거래이며 실제 거래·제작과 무관합니다.)</p>
+    <div id="mlist"></div>
+  </section>
 
   <section class="card codex" style="margin-top:12px">
     <h2>📖 변천사 도감 <span id="cnt" style="color:var(--sub);font-weight:400"></span></h2>
     <ol id="list"></ol>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h2>📚 참고 문헌과 기록 (아래로 내려서 확인)</h2>
+    <div id="src"></div>
+    <p class="sub" style="margin-top:10px">※ 문헌 이름은 알려진 기록을 정리한 것이며, 정확한 쪽수·원문은 아래 사이트에서 직접 검색해 확인해야 합니다. 그림은 모둠 작품용 도해(삽화)이며 실제 고문서의 원본 그림이 아닙니다.</p>
   </section>
 
   <p class="note">탐구 주제: 화약 발명 및 한반도 국가의 화약무기 변천사 · 4모둠</p>
@@ -95,53 +116,102 @@ button:focus-visible{outline:3px solid #fff}
 </div></div>
 
 <script>
-// 단계별 역사 카드 (일반적인 역사 설명만, 제작·사용법 없음)
+// 도해(삽화) 생성: 모둠 작품용으로 직접 그린 단순 그림
+function svg(inner){return '<svg viewBox="0 0 170 120" role="img" aria-hidden="true">'+inner+'</svg>'}
+var INK="#e9d3a8",DK="#7a5a3a";
+function cannon(len,thick){
+  var x=20,y=60-thick/2;
+  return svg('<rect x="'+x+'" y="'+y+'" width="'+len+'" height="'+thick+'" rx="'+(thick/2.5)+'" fill="'+INK+'" stroke="'+DK+'" stroke-width="3"/>'
+   +'<rect x="'+(x-8)+'" y="'+(60-thick/3)+'" width="12" height="'+(thick*0.66)+'" fill="'+DK+'"/>'
+   +'<rect x="'+(x+len*0.35)+'" y="'+(y-3)+'" width="6" height="'+(thick+6)+'" fill="'+DK+'"/>'
+   +'<rect x="'+(x+len*0.7)+'" y="'+(y-3)+'" width="6" height="'+(thick+6)+'" fill="'+DK+'"/>'
+   +'<rect x="'+(x+len*0.2)+'" y="'+(y+thick)+'" width="'+(len*0.6)+'" height="10" rx="3" fill="'+DK+'"/>');
+}
+var IMG={
+ powder:svg('<path d="M35 100 Q85 40 135 100Z" fill="#555" stroke="#222" stroke-width="3"/><circle cx="85" cy="70" r="4" fill="#999"/><circle cx="68" cy="85" r="3" fill="#999"/><circle cx="104" cy="85" r="3" fill="#999"/><path d="M85 30 q8 -14 0 -22 q-8 8 0 22z" fill="#ff8a3d"/>'),
+ arrow:svg('<line x1="25" y1="95" x2="140" y2="35" stroke="'+DK+'" stroke-width="5"/><polygon points="145,32 125,30 135,48" fill="'+INK+'"/><path d="M118 40 q14 -20 4 -32 q-18 14 -4 32z" fill="#ff8a3d"/><line x1="25" y1="95" x2="18" y2="80" stroke="'+INK+'" stroke-width="4"/>'),
+ rocket:svg('<rect x="30" y="52" width="85" height="14" rx="5" fill="'+INK+'" stroke="'+DK+'" stroke-width="3"/><polygon points="115,52 140,59 115,66" fill="'+INK+'" stroke="'+DK+'" stroke-width="3"/><path d="M30 59 l-18 -10 l6 10 l-6 10z" fill="#ff8a3d"/><rect x="60" y="50" width="6" height="18" fill="'+DK+'"/>'),
+ tube:svg('<rect x="35" y="48" width="90" height="22" rx="6" fill="'+INK+'" stroke="'+DK+'" stroke-width="3"/><rect x="28" y="70" width="8" height="40" fill="'+DK+'"/><rect x="60" y="46" width="6" height="26" fill="'+DK+'"/>'),
+ cannonS:cannon(100,22),cannonM:cannon(110,28),cannonL:cannon(118,34),cannonXL:cannon(124,40),
+ bigrocket:svg('<g fill="'+INK+'" stroke="'+DK+'" stroke-width="3"><rect x="20" y="30" width="95" height="9" rx="4"/><rect x="20" y="55" width="95" height="9" rx="4"/><rect x="20" y="80" width="95" height="9" rx="4"/></g><g fill="'+INK+'"><polygon points="115,30 135,34 115,39"/><polygon points="115,55 135,59 115,64"/><polygon points="115,80 135,84 115,89"/></g><g fill="#ff8a3d"><path d="M20 34 l-12 -6 l4 6 l-4 6z"/><path d="M20 59 l-12 -6 l4 6 l-4 6z"/><path d="M20 84 l-12 -6 l4 6 l-4 6z"/></g>'),
+ cart:svg('<rect x="25" y="55" width="100" height="14" fill="'+DK+'"/><g fill="'+INK+'" stroke="'+DK+'" stroke-width="2"><rect x="30" y="25" width="90" height="6" rx="3"/><rect x="30" y="35" width="90" height="6" rx="3"/><rect x="30" y="45" width="90" height="6" rx="3"/></g><circle cx="45" cy="88" r="20" fill="none" stroke="'+INK+'" stroke-width="5"/><circle cx="105" cy="88" r="20" fill="none" stroke="'+INK+'" stroke-width="5"/><circle cx="45" cy="88" r="4" fill="'+DK+'"/><circle cx="105" cy="88" r="4" fill="'+DK+'"/>'),
+ shell:svg('<circle cx="85" cy="68" r="38" fill="#4a4a4a" stroke="#222" stroke-width="4"/><rect x="78" y="22" width="14" height="14" fill="#888"/><path d="M85 22 q-4 -14 6 -18" fill="none" stroke="'+INK+'" stroke-width="3"/><path d="M92 4 q8 -4 6 6 q-6 2 -6 -6z" fill="#ff8a3d"/><circle cx="72" cy="58" r="6" fill="#777"/>')
+};
+
+// 단계: 실제 무기 이름 (역사 설명은 일반적으로 알려진 내용만)
 var STAGES=[
- {n:"쇠로 만든 칼",i:"🗡️",y:"화약 이전",t:"화약이 없던 시대의 기본 무기는 칼, 창, 활이었습니다. 여기서부터 이야기가 시작됩니다."},
- {n:"불화살",i:"🏹",y:"고대~중세",t:"화살 끝에 불을 붙여 쏘는 방식은 화약이 널리 쓰이기 전부터 있었습니다. 불의 힘을 전쟁에 쓰려는 생각의 출발점입니다."},
- {n:"화약의 발견",i:"🧪",y:"중국 당·송 시기",t:"화약은 중국에서 처음 발견된 것으로 알려져 있습니다. 불로장생 약을 찾던 연구 도중 우연히 발견되었다고 전해집니다."},
- {n:"화약 무기의 확산",i:"🌏",y:"송·원 시기",t:"화약은 불화살, 폭발하는 무기 등에 쓰이며 발전했고, 몽골 제국을 거치며 아시아와 유럽으로 퍼졌습니다."},
- {n:"고려의 화약 도전",i:"🏯",y:"고려 말",t:"고려는 화약을 구하기 어려워 수입에 의존했습니다. 왜구의 침입이 심해지자 화약을 직접 만들 필요가 커졌습니다."},
- {n:"화통도감 설치",i:"🏭",y:"1377년(고려 우왕)",t:"최무선의 건의로 화약과 화기를 만드는 기관인 화통도감이 세워졌습니다. 한반도에서 화약 무기를 국가가 체계적으로 만든 시작입니다."},
- {n:"진포대첩의 화포",i:"🚢",y:"1380년",t:"고려 수군이 배에 화포를 싣고 진포에서 왜구의 배를 물리쳤습니다. 화약 무기가 해전에서 큰 힘을 보여 준 사례로 꼽힙니다."},
- {n:"조선의 총통",i:"💥",y:"조선 태종~세종",t:"조선은 다양한 크기의 총통(화포)을 만들고 개량했습니다. 세종 때에는 총통의 규격과 사용 기준을 정리한 『총통등록』이 만들어졌습니다."},
- {n:"신기전",i:"🚀",y:"1448년 무렵",t:"화살에 추진 장치를 달아 멀리 날려 보내는 로켓형 무기입니다. 세종 때 개량되어 크기별로 여러 종류가 있었습니다."},
- {n:"화차",i:"🛞",y:"문종 때(1451)",t:"바퀴 달린 수레에 신기전이나 총통을 여러 개 얹어 이동하며 쓰는 무기입니다. 한꺼번에 많이 발사할 수 있도록 설계되었습니다."},
- {n:"비격진천뢰와 조총",i:"🔔",y:"임진왜란(1592~)",t:"임진왜란 때 터지는 포탄 비격진천뢰가 활약했고, 조총도 조선군에 도입·제작되어 전술이 크게 바뀌었습니다. 화약 무기 변천의 큰 고비입니다."}
+ {n:"화약",img:"powder",y:"중국 당·송 시기",t:"화약은 중국에서 처음 발견된 것으로 알려져 있습니다. 불로장생의 약을 찾던 연구 도중 발견되었다고 전해지며, 이후 군사 분야에 쓰이기 시작했습니다.",s:["h"]},
+ {n:"화전(불화살)",img:"arrow",y:"화약 이전~고려",t:"화살에 불을 붙이거나 화약을 달아 쏘는 무기입니다. 불의 힘으로 적의 배와 진영을 공격하려는 생각의 출발점입니다.",s:["r"]},
+ {n:"주화",img:"rocket",y:"고려 말",t:"최무선이 만든 것으로 알려진 로켓형 화살입니다. 화약의 힘으로 스스로 날아가는 무기로, 고려가 화약 무기를 직접 갖추는 첫걸음이었습니다.",s:["g","r"]},
+ {n:"화통",img:"tube",y:"1377년 무렵(고려 우왕)",t:"최무선의 건의로 화통도감이 설치되어 화약과 화기를 국가가 만들기 시작했습니다. 화통은 화약의 힘으로 발사하는 초기 화기입니다.",s:["g"]},
+ {n:"대장군포",img:"cannonS",y:"고려 말~조선 초",t:"초기 대형 화포의 하나입니다. 큰 화살 모양의 발사물 등을 쏘았고, 이후 조선의 여러 총통으로 이어졌습니다.",s:["c","r"]},
+ {n:"황자총통",img:"cannonS",y:"조선 초",t:"천·지·현·황 이름이 붙은 총통 가운데 가장 작은 쪽입니다. 세종 때 총통의 규격과 사용 기준이 정리되었습니다.",s:["c"]},
+ {n:"현자총통",img:"cannonM",y:"조선 초~중기",t:"천·지·현·황 총통의 하나로, 임진왜란 때 해전에서도 활용된 것으로 알려진 대표적 화포입니다.",s:["c","r"]},
+ {n:"지자총통",img:"cannonL",y:"조선 초~중기",t:"천자총통 다음으로 큰 화포로, 조선 수군의 판옥선 등에 실려 쓰였다고 알려져 있습니다.",s:["c","r"]},
+ {n:"천자총통",img:"cannonXL",y:"조선 초~중기",t:"천·지·현·황 총통 중 가장 큰 대형 화포입니다. 조선의 화포 기술이 발전한 모습을 보여 줍니다.",s:["c","r"]},
+ {n:"신기전",img:"bigrocket",y:"1448년 무렵(세종)",t:"화살에 추진 장치를 달아 멀리 날려 보내는 로켓형 무기입니다. 크기별로 여러 종류가 있었고, 한 번에 여러 발을 발사하는 장치와 함께 쓰였습니다.",s:["c","r"]},
+ {n:"화차",img:"cart",y:"문종 때(1451)",t:"바퀴 달린 수레에 신기전이나 총통을 여러 개 얹어 이동하며 쓰는 무기입니다. 많은 발사체를 한꺼번에 쓰도록 설계되었습니다.",s:["r","c"]},
+ {n:"비격진천뢰",img:"shell",y:"임진왜란(1592~)",t:"터지는 포탄 계열의 무기로, 임진왜란 때 활약했다고 전해집니다. 조총의 도입과 함께 조선의 화약 무기와 전술이 크게 바뀐 시기입니다.",s:["r"]}
 ];
 var MAX=STAGES.length-1;
-var RATE=[100,95,90,80,70,60,50,40,30,20];   // +n -> +n+1 성공 확률
-var COST=[10,20,35,55,80,115,160,220,300,420];
-var KEY="team4_gunpowder_v1";
-var S={lv:0,gold:30,best:0};
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d.lv==="number")S=d}catch(e){}}
+// 확률을 이전보다 높게 조정
+var RATE=[100,98,95,92,88,84,80,75,70,65,60];
+var COST=[10,18,28,42,60,85,115,150,200,260,340];
+var START_GOLD=150;
+var KEY="team4_gunpowder_v2";
+var S={lv:0,gold:START_GOLD,best:0,inv:{}};
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d.lv==="number"){S=d;if(!S.inv)S.inv={}}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function say(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
 function anim(c){var e=$("icon");e.classList.remove("pop","shake");void e.offsetWidth;e.classList.add(c)}
 
+// 참고 문헌
+var SRC={
+ h:{k:"화약의 발견·확산 (중국 송·원)",d:"중국의 화약 발명과 전파를 다룬 연구서와 백과사전 항목(한국민족문화대백과사전 '화약' 등)"},
+ g:{k:"『고려사』",d:"최무선, 화통도감(1377) 설치, 진포 전투(1380) 관련 기록"},
+ c:{k:"『조선왕조실록』·『총통등록』",d:"조선 초 총통·신기전·화차의 제작과 규격 기록. 『총통등록』은 세종 때(1448) 총통 규격을 정리한 책으로 알려져 있음"},
+ r:{k:"『국조오례서례』 병기도설 등",d:"조선 초 병기 그림과 설명. 신기전·화차 등 무기 그림이 실린 것으로 알려진 자료"}
+};
+var LINKS=[
+ ["조선왕조실록 (국사편찬위원회)","https://sillok.history.go.kr/"],
+ ["한국민족문화대백과사전","https://encykorea.aks.ac.kr/"],
+ ["규장각 한국학연구원 (고문헌·도서 검색)","https://kyu.snu.ac.kr/"],
+ ["국사편찬위원회 한국사데이터베이스","https://db.history.go.kr/"],
+ ["국립중앙박물관","https://www.museum.go.kr/"]
+];
+function renderSrc(){
+  var h="";
+  for(var k in SRC){h+="<h3>"+SRC[k].k+"</h3><p>"+SRC[k].d+"</p>"}
+  h+="<h3>검색해 볼 수 있는 사이트</h3><p>";
+  LINKS.forEach(function(l){h+='<a href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+"</a><br>"});
+  $("src").innerHTML=h+"</p>";
+}
+
 function render(){
   var s=STAGES[S.lv];
   $("lv").textContent="+"+S.lv;
-  $("icon").textContent=s.i;
+  $("icon").innerHTML=IMG[s.img];
   $("name").textContent=s.n;
   $("bar").style.width=(S.lv/MAX*100)+"%";
   $("gold").textContent=S.gold;
   var last=S.lv>=MAX;
   $("cost").textContent=last?"-":COST[S.lv];
   $("rate").textContent=last?"-":RATE[S.lv]+"%";
-  $("risk").textContent=last?"-":(S.lv>=5?"한 단계 하락":"변화 없음");
+  $("risk").textContent=last?"-":(S.lv>=7?"한 단계 하락":"변화 없음");
   $("up").disabled=last||S.gold<COST[S.lv];
   $("info").innerHTML="<b>"+s.y+"</b><br>"+s.t;
+  $("infosrc").textContent="참고: "+s.s.map(function(k){return SRC[k].k}).join(", ")+" (맨 아래 '참고 문헌' 참고)";
   var h="",c=0;
   for(var i=0;i<STAGES.length;i++){
     var on=i<=S.best;if(on)c++;
-    h+='<li class="'+(on?"on":"")+'"><span>'+(on?STAGES[i].i:"🔒")+'</span><span class="t">'+(on?STAGES[i].n:"???")+'</span><em>'+(on?STAGES[i].y:"")+'</em></li>';
+    h+='<li class="'+(on?"on":"")+'"><span class="t">'+(on?STAGES[i].n:"🔒 ???")+'</span><em>'+(on?STAGES[i].y:"")+'</em></li>';
   }
   $("list").innerHTML=h;
   $("cnt").textContent="("+c+"/"+STAGES.length+")";
+  renderMarket();
 }
-$("work").onclick=function(){var g=5+Math.floor(Math.random()*6);S.gold+=g;say("대장간에서 일해 금화 "+g+"개를 벌었습니다.","ok");save();render()};
+
 $("up").onclick=function(){
   if(S.lv>=MAX||S.gold<COST[S.lv])return;
   S.gold-=COST[S.lv];
@@ -151,14 +221,46 @@ $("up").onclick=function(){
     if(S.lv===MAX)say("🎉 최종 단계 도달! 화약 무기 변천사를 모두 만났습니다.","ok");
   }else{
     anim("shake");
-    if(S.lv>=5){S.lv--;say("강화 실패… 한 단계 내려갔습니다. 도감은 그대로 남아 있어요.","bad")}
+    if(S.lv>=7){S.lv--;say("강화 실패… 한 단계 내려갔습니다. 도감은 그대로 남아 있어요.","bad")}
     else say("강화 실패… 단계는 그대로입니다.","bad");
   }
   save();render();
 };
-$("reset").onclick=function(){if(confirm("처음부터 다시 시작할까요?")){S={lv:0,gold:30,best:0};say("");save();render()}};
+$("reset").onclick=function(){if(confirm("처음부터 다시 시작할까요?")){S={lv:0,gold:START_GOLD,best:0,inv:{}};prices=newPrices();say("");save();render()}};
 
-// 퀴즈 (단계별 역사 내용에서 출제)
+// 무기 시장: 사고팔아 금화 벌기 (게임 속 가상 거래)
+var GOODS=[["화전",12],["주화",25],["화통",40],["신기전",65],["비격진천뢰",90]];
+var prices=newPrices(),prev={};
+function newPrices(){return GOODS.map(function(g){return Math.round(g[1]*(0.6+Math.random()*0.9))})}
+function renderMarket(){
+  var h="";
+  GOODS.forEach(function(g,i){
+    var p=prices[i],n=S.inv[g[0]]||0,d=prev[i]!=null?p-prev[i]:0;
+    var tag=d>0?'<span class="up">▲'+d+'</span>':d<0?'<span class="down">▼'+(-d)+'</span>':'';
+    h+='<div class="mrow"><span class="mn">'+g[0]+' (보유 '+n+')</span><span class="mp">💰 '+p+' '+tag+'</span>'
+      +'<button data-b="'+i+'"'+(S.gold<p?' disabled':'')+'>사기</button>'
+      +'<button class="alt" data-s="'+i+'"'+(n<1?' disabled':'')+'>팔기</button></div>';
+  });
+  $("mlist").innerHTML=h;
+}
+$("mlist").onclick=function(e){
+  var t=e.target;if(t.tagName!=="BUTTON")return;
+  var b=t.getAttribute("data-b"),s=t.getAttribute("data-s");
+  if(b!=null){var p=prices[b],nm=GOODS[b][0];if(S.gold>=p){S.gold-=p;S.inv[nm]=(S.inv[nm]||0)+1;say(nm+"을(를) "+p+"금화에 샀습니다.","ok")}}
+  if(s!=null){var p2=prices[s],nm2=GOODS[s][0];if((S.inv[nm2]||0)>0){S.gold+=p2;S.inv[nm2]--;say(nm2+"을(를) "+p2+"금화에 팔았습니다.","ok")}}
+  save();render();
+};
+$("mr").onclick=function(){
+  prev=prices.slice();prices=newPrices();say("시세가 바뀌었습니다.");render();
+};
+$("mk").onclick=function(){
+  var m=$("market");var open=m.style.display==="none";
+  m.style.display=open?"block":"none";
+  $("mk").textContent=open?"🛒 무기 시장 닫기":"🛒 무기 시장 열기";
+  if(open)m.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+
+// 퀴즈
 var Q=[
  {q:"화약을 처음 발견한 것으로 알려진 나라는?",a:["중국","이집트","로마"],c:0},
  {q:"1377년 고려에 세워진 화약·화기 제작 기관은?",a:["화통도감","집현전","장용영"],c:0},
@@ -166,7 +268,8 @@ var Q=[
  {q:"1380년 고려 수군이 화포로 왜구를 물리친 싸움은?",a:["진포대첩","한산도대첩","살수대첩"],c:0},
  {q:"화살에 추진 장치를 달아 날린 조선의 로켓형 무기는?",a:["신기전","쇠뇌","편곤"],c:0},
  {q:"바퀴 달린 수레에 신기전을 얹어 쓴 무기는?",a:["화차","거북선","판옥선"],c:0},
- {q:"임진왜란 때 사용된, 터지는 포탄은?",a:["비격진천뢰","화살촉","투석기"],c:0}
+ {q:"임진왜란 때 사용된, 터지는 포탄은?",a:["비격진천뢰","화살촉","투석기"],c:0},
+ {q:"천·지·현·황 이름이 붙은 조선의 대형 화포는?",a:["총통","수레","도끼"],c:0}
 ];
 var cur=null;
 $("quiz").onclick=function(){
@@ -179,7 +282,7 @@ $("quiz").onclick=function(){
     var b=document.createElement("button");b.className="alt";b.textContent=cur.a[k];
     b.onclick=function(){
       var all=box.querySelectorAll("button");for(var x=0;x<all.length;x++)all[x].disabled=true;
-      if(k===cur.c){S.gold+=25;$("qr").textContent="정답! 금화 25개를 받았습니다.";save();render()}
+      if(k===cur.c){S.gold+=40;$("qr").textContent="정답! 금화 40개를 받았습니다.";save();render()}
       else $("qr").textContent="아쉬워요. 정답은 '"+cur.a[cur.c]+"'입니다.";
     };
     box.appendChild(b);
@@ -187,7 +290,7 @@ $("quiz").onclick=function(){
   $("modal").classList.add("show");
 };
 $("qc").onclick=function(){$("modal").classList.remove("show")};
-load();render();
+load();renderSrc();render();
 </script>
 </body>
 </html>
