@@ -3,346 +3,679 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>삼국시대 왕의 일생 - 2모둠</title>
+<title>군주: 삼국의 운명 - 2모둠</title>
 <style>
 :root{--bg:#1b1410;--panel:#2a1f17;--panel2:#33261c;--gold:#d8b45a;--gold2:#f0d995;--ink:#f3e9d2;--mute:#b9a98a;--red:#b8412f;--green:#6fa86a;--blue:#5b87b5;--line:#5a4630}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0,#3a2a1c,var(--bg) 60%);color:var(--ink);font-family:"Noto Serif KR","Batang","Malgun Gothic",serif;min-height:100vh;line-height:1.65}
-header{text-align:center;padding:18px 12px 6px;border-bottom:2px solid var(--gold);background:linear-gradient(#000a,#0000)}
+body{margin:0;background:radial-gradient(circle at 50% 0,#3a2a1c,var(--bg) 60%);color:var(--ink);font-family:"Noto Serif KR","Batang","Malgun Gothic",serif;min-height:100vh;line-height:1.6}
+header{text-align:center;padding:14px 12px 4px;border-bottom:2px solid var(--gold);background:linear-gradient(#000a,#0000)}
 header h1{margin:0;font-size:clamp(1.3rem,4vw,2rem);color:var(--gold2);letter-spacing:.08em}
-header p{margin:2px 0 8px;color:var(--mute);font-size:.9rem}
-#steps{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px;font-size:.75rem}
-#steps span{padding:2px 8px;border:1px solid var(--line);border-radius:12px;color:var(--mute)}
+header p{margin:0 0 6px;color:var(--mute);font-size:.82rem;letter-spacing:.2em}
+#steps{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:6px;font-size:.72rem}
+#steps span{padding:1px 8px;border:1px solid var(--line);border-radius:12px;color:var(--mute)}
 #steps span.on{background:var(--gold);color:#2a1f17;border-color:var(--gold);font-weight:700}
-main{max-width:980px;margin:0 auto;padding:12px 16px 40px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #0008}
-.card h2{margin:0 0 8px;color:var(--gold2);font-size:1.25rem;border-bottom:1px dashed var(--line);padding-bottom:6px}
-.grid{display:grid;gap:12px}
-.g2{grid-template-columns:1fr 1fr}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g5{grid-template-columns:repeat(5,1fr)}
-@media(max-width:720px){.g2,.g4{grid-template-columns:1fr 1fr}.g5{grid-template-columns:1fr 1fr}.g2.stack{grid-template-columns:1fr}}
-button{font:inherit;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:10px 12px;text-align:left;transition:.15s}
-button:hover,button:focus-visible{background:var(--gold);color:#2a1f17;outline:none}
-button small{display:block;color:var(--mute);font-size:.8rem}
-button:hover small,button:focus-visible small{color:#4a3a22}
-button.big{width:100%;text-align:center;font-size:1.1rem;padding:12px;background:var(--gold);color:#2a1f17;font-weight:700}
-button.big:hover{background:var(--gold2)}
-.kcard{text-align:center;border-color:var(--c)}
-.kcard b{font-size:1.3rem;color:var(--c)}
-.stat{margin:4px 0}
-.stat .lab{display:flex;justify-content:space-between;font-size:.85rem}
-.bar{height:10px;background:#0006;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,var(--gold));transition:width .5s}
+main{max-width:1100px;margin:0 auto;padding:8px 14px 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #0008}
+.card h2{margin:0 0 8px;color:var(--gold2);font-size:1.15rem;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.card h3{margin:8px 0 4px;color:var(--gold);font-size:1rem}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.layout{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:12px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+button{font:inherit;font-size:.92rem;cursor:pointer;background:var(--panel2);color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:8px 10px;text-align:left;transition:.15s}
+button:hover:not(:disabled),button:focus-visible{background:var(--gold);color:#2a1f17;outline:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+button small{display:block;color:var(--mute);font-size:.76rem}
+button:hover:not(:disabled) small{color:#4a3a22}
+button.big{width:100%;text-align:center;font-size:1.05rem;padding:11px;background:var(--gold);color:#2a1f17;font-weight:700;margin-top:8px}
+button.big:hover:not(:disabled){background:var(--gold2)}
+button.on{background:var(--gold);color:#2a1f17;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tabs button{padding:5px 10px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#0005;border:1px solid var(--line);border-radius:14px;padding:2px 10px;font-size:.82rem}
+.chip b{color:var(--gold2)}.chip.low b{color:#e07a66}
+.bar{height:8px;background:#0006;border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,var(--gold))}
 .bar i.low{background:linear-gradient(90deg,#7a2a20,var(--red))}
-.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:10px;margin-right:6px;font-weight:700}
-.tag.fact{background:#2d4a6b;color:#dbe9f7}
-.tag.fict{background:#6b3a2d;color:#f7e0d6}
-.fact-box{border-left:4px solid var(--blue);background:#1d2a3a;padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0}
-.fict-box{border-left:4px solid var(--red);background:#3a1f1a;padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0}
-.delta{display:inline-block;margin:2px 6px 2px 0;font-size:.85rem}
-.up{color:var(--green)}.down{color:#e07a66}
-.note{font-size:.82rem;color:var(--mute)}
+.stat{margin:3px 0;font-size:.85rem}.stat .lab{display:flex;justify-content:space-between}
+.tag{display:inline-block;font-size:.74rem;padding:0 8px;border-radius:10px;margin-right:6px;font-weight:700}
+.tag.fact{background:#2d4a6b;color:#dbe9f7}.tag.fict{background:#6b3a2d;color:#f7e0d6}.tag.todo{background:#444;color:#ddd}
+.fact-box{border-left:4px solid var(--blue);background:#1d2a3a;padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.fict-box{border-left:4px solid var(--red);background:#3a1f1a;padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.speech{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+.speech .say{background:#0004;border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1}
+.delta{display:inline-block;margin:2px 8px 2px 0;font-size:.85rem}.up{color:var(--green)}.down{color:#e07a66}
+.note{font-size:.8rem;color:var(--mute)}
 svg{max-width:100%;height:auto}
-.portrait{display:flex;gap:14px;align-items:center}
-.log li{margin:3px 0;font-size:.9rem}
+.log{margin:0;padding-left:18px;max-height:260px;overflow:auto}.log li{font-size:.85rem;margin:2px 0}
 .log .f{color:#9fc3e8}.log .v{color:#e8b3a4}
-.topbar{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;color:var(--mute);margin-bottom:6px}
-.topbar b{color:var(--gold2)}
-footer{text-align:center;color:var(--mute);font-size:.8rem;padding:12px}
-poly{}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left}
+.person{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.region{cursor:pointer}
+footer{text-align:center;color:var(--mute);font-size:.78rem;padding:10px}
 </style>
 </head>
 <body>
-<header>
-  <h1>삼국시대 왕의 일생</h1>
-  <p>역사 전략 시뮬레이션 프로토타입 · 2모둠</p>
-</header>
+<header><h1>군주: 삼국의 운명</h1><p>THE FATE OF THREE KINGDOMS</p></header>
 <div id="steps"></div>
 <main id="stage"></main>
-<footer>※ 이 게임은 학습용 프로토타입입니다. <span class="tag fact">역사적 사실</span>은 실제 있었던 일, <span class="tag fict">가상 결과</span>는 플레이어의 선택으로 만들어진 가상의 이야기입니다.</footer>
-
+<footer>※ 학습용 프로토타입입니다. <span class="tag fact">역사적 사실</span>은 실제 있었던 일, <span class="tag fict">가상 결과</span>는 플레이어의 선택으로 만들어진 가상의 이야기이며 등장 인물 이름은 모두 가상입니다.</footer>
 <script>
 (function(){
 "use strict";
-var STAGE=document.getElementById('stage'), STEPS=document.getElementById('steps');
+var STAGE=document.getElementById('stage'),STEPS=document.getElementById('steps');
 var STEP_NAMES=['국가 선택','즉위·능력치','국가 경영','사건 발생','선택 결과','전쟁·영토','왕실·후계자','통치 평가'];
-var STATS=[['eco','경제'],['mil','군사'],['dip','외교'],['pol','정치'],['pop','민심']];
-
-var KINGDOMS={
-  goguryeo:{name:'고구려',color:'#c9573f',short:'북방의 강국',desc:'강한 기마병과 넓은 영토를 가진 나라. 군사에 강하고 수·당과 맞서야 합니다.',base:{eco:50,mil:70,dip:40,pol:55,pop:55},land:60,king:{war:8,wis:6,vir:5}},
-  baekje:{name:'백제',color:'#5b87b5',short:'바다와 문화의 나라',desc:'서해 해상 교역과 세련된 문화가 강점. 외교와 경제에 강하지만 북쪽의 압박이 큽니다.',base:{eco:65,mil:50,dip:65,pol:55,pop:55},land:45,king:{war:6,wis:8,vir:6}},
-  silla:{name:'신라',color:'#d8b45a',short:'뒤늦게 성장하는 나라',desc:'귀족 회의와 단단한 결속이 특징. 정치와 민심이 강하며 성장 잠재력이 큽니다.',base:{eco:50,mil:50,dip:50,pol:65,pop:65},land:35,king:{war:6,wis:7,vir:7}},
-  gaya:{name:'가야',color:'#6fa86a',short:'철의 나라',desc:'질 좋은 철로 번영한 작은 연맹. 경제는 풍족하지만 주변 강국 사이에서 살아남아야 합니다.',base:{eco:70,mil:40,dip:55,pol:40,pop:55},land:20,king:{war:5,wis:7,vir:6}}
-};
-
-/* 역사적 사건: fact = 실제 역사, choices[].res = 선택에 따른 가상 결과 */
-var HIST={
-  goguryeo:[
-    {t:'평양 천도와 남진 정책',when:'5세기 (427년)',fact:'장수왕은 427년 도읍을 국내성에서 평양으로 옮기고 남쪽으로 세력을 넓혔습니다.',q:'당신이라면 도읍을 옮기시겠습니까?',
-     c:[{t:'평양으로 천도한다',fx:{land:8,eco:5,pol:-6,pop:-3},res:'새 도읍에 인구가 모이고 남쪽 진출이 쉬워졌지만, 옛 도읍 귀족들이 크게 반발했습니다.'},
-        {t:'국내성을 지킨다',fx:{pol:6,mil:-3,land:-2},res:'귀족들은 안심했으나 남쪽 진출 기회를 놓쳤습니다.'}]},
-    {t:'수나라의 대군 침입',when:'7세기 (612년)',fact:'612년 수나라가 대군을 이끌고 침입했고, 을지문덕이 살수에서 크게 물리쳤습니다.',q:'적군을 어떻게 막으시겠습니까?',
-     c:[{t:'유인 작전으로 깊숙이 끌어들인다',fx:{mil:6,pop:-4,eco:-4,land:3},res:'(가상) 적이 지쳐 큰 승리를 거두었지만, 전쟁터가 된 지역의 피해가 컸습니다.'},
-        {t:'성문을 닫고 성을 지킨다',fx:{mil:-2,pop:3,eco:-2},res:'(가상) 피해는 줄였으나 적이 오래 머물러 백성이 고단해졌습니다.'}]},
-    {t:'안시성 전투',when:'7세기 (645년)',fact:'645년 당나라의 침입 때 안시성 군민은 오랜 공격을 끝내 막아 냈다고 전해집니다.',q:'성주의 요청에 어떻게 하시겠습니까?',
-     c:[{t:'구원군을 보낸다',fx:{mil:-4,dip:2,pop:5,land:2},res:'(가상) 구원군과 성민이 힘을 모아 성을 지켰고 백성의 사기가 크게 올랐습니다.'},
-        {t:'성의 힘에 맡기고 식량만 보낸다',fx:{eco:-3,pop:2,mil:2},res:'(가상) 성은 버텼지만 왕의 지원이 부족하다는 불만도 나왔습니다.'}]}
-  ],
-  baekje:[
-    {t:'전성기를 연 북진',when:'4세기 후반 (371년경)',fact:'근초고왕 때 백제는 북쪽으로 진출해 고구려의 평양성을 공격했고, 고국원왕이 전사했습니다.',q:'북쪽 고구려에 어떻게 대응하시겠습니까?',
-     c:[{t:'군사를 모아 북진한다',fx:{mil:-4,land:8,pop:2,eco:-3},res:'(가상) 영토가 크게 넓어졌지만 국경 방어 부담이 커졌습니다.'},
-        {t:'방어를 굳히고 교역에 힘쓴다',fx:{eco:7,mil:2,land:-1},res:'(가상) 교역으로 나라는 부유해졌으나 팽창 기회는 줄었습니다.'}]},
-    {t:'나제동맹',when:'5세기 (433년)',fact:'433년 백제와 신라는 고구려의 남진에 맞서 서로 손을 잡았습니다(나제동맹).',q:'신라의 동맹 제안을 받아들이시겠습니까?',
-     c:[{t:'동맹을 맺는다',fx:{dip:8,mil:3,pol:-1},res:'(가상) 든든한 우군이 생겨 국경이 안정되었습니다.'},
-        {t:'단독으로 맞선다',fx:{mil:-3,dip:-4,pol:2},res:'(가상) 자존심은 지켰으나 홀로 고구려를 상대하기 버거웠습니다.'}]},
-    {t:'웅진 천도와 사비 천도',when:'5~6세기 (475년, 538년)',fact:'475년 한성이 함락되자 웅진으로, 538년에는 사비로 도읍을 옮겨 나라를 다시 일으켰습니다.',q:'도읍을 옮겨 새 출발을 하시겠습니까?',
-     c:[{t:'넓은 땅 사비로 옮긴다',fx:{eco:6,pol:-3,pop:3,land:1},res:'(가상) 새 도읍이 번영했지만 귀족의 이해관계가 엇갈렸습니다.'},
-        {t:'지금 도읍을 유지한다',fx:{pol:4,eco:-2,pop:-2},res:'(가상) 안정은 지켰으나 성장은 더뎠습니다.'}]}
-  ],
-  silla:[
-    {t:'불교 공인',when:'6세기 (527년)',fact:'법흥왕 때(527년) 이차돈의 순교를 계기로 신라는 불교를 공인했습니다.',q:'귀족들의 반대 속에서 불교를 인정하시겠습니까?',
-     c:[{t:'불교를 공인한다',fx:{pop:7,pol:3,dip:2},res:'(가상) 백성이 하나로 모이고 왕권이 강해졌습니다. 일부 귀족은 불만을 드러냈습니다.'},
-        {t:'전통 신앙을 유지한다',fx:{pol:5,pop:-3},res:'(가상) 귀족과는 화목했으나 새 사상을 원하는 백성의 불만이 생겼습니다.'}]},
-    {t:'한강 유역 차지',when:'6세기 (553년)',fact:'진흥왕은 553년 한강 하류 지역을 차지해 서해로 나아가는 길을 얻었습니다.',q:'한강 유역을 어떻게 하시겠습니까?',
-     c:[{t:'동맹을 깨고 차지한다',fx:{land:9,eco:5,dip:-8,mil:-2},res:'(가상) 영토와 부는 크게 늘었지만 옛 동맹이 등을 돌렸습니다.'},
-        {t:'동맹과 함께 나눈다',fx:{land:3,dip:5,eco:2},res:'(가상) 신뢰는 지켰지만 얻은 땅은 적었습니다.'}]},
-    {t:'나제동맹',when:'5세기 (433년)',fact:'433년 신라와 백제는 고구려의 남진에 맞서 동맹을 맺었습니다(나제동맹).',q:'백제와 손을 잡으시겠습니까?',
-     c:[{t:'동맹을 받아들인다',fx:{dip:7,mil:3},res:'(가상) 큰 나라의 압박이 줄어들고 숨 돌릴 틈이 생겼습니다.'},
-        {t:'고구려와 따로 협상한다',fx:{dip:-3,mil:-2,pol:3},res:'(가상) 당장은 평화로웠지만 고구려의 간섭이 커졌습니다.'}]}
-  ],
-  gaya:[
-    {t:'철의 교역',when:'가야 전성기',fact:'가야는 질 좋은 철을 생산해 이웃 나라들과 널리 교역했습니다.',q:'철 수출을 어떻게 하시겠습니까?',
-     c:[{t:'철 교역을 크게 늘린다',fx:{eco:9,dip:3,pop:2,mil:-2},res:'(가상) 곳간이 가득 찼지만 이웃 나라의 경계심도 커졌습니다.'},
-        {t:'철을 나라 안 무기로 돌린다',fx:{mil:8,eco:-3},res:'(가상) 군대가 튼튼해졌으나 교역 수입이 줄었습니다.'}]},
-    {t:'금관가야의 항복',when:'6세기 (532년)',fact:'532년 금관가야는 신라에 항복했고, 562년 대가야도 신라에 멸망했습니다.',q:'신라의 압박에 어떻게 대응하시겠습니까?',
-     c:[{t:'스스로 합쳐 협상한다',fx:{pop:3,pol:-5,land:-4,dip:4},res:'(가상) 백성의 피해는 적었지만 왕의 권한이 줄었습니다.'},
-        {t:'끝까지 맞서 싸운다',fx:{mil:4,pop:-7,eco:-6},res:'(가상) 자존심은 지켰지만 나라가 크게 흔들렸습니다.'}]},
-    {t:'여러 나라와의 외교 줄타기',when:'가야사 전반',fact:'가야는 하나의 통일 왕국이 아니라 여러 나라가 연맹을 이룬 형태였습니다.',q:'연맹을 어떻게 이끄시겠습니까?',
-     c:[{t:'연맹을 하나로 묶는다',fx:{pol:7,dip:-2,pop:-2},res:'(가상) 중앙 통제가 강해졌지만 작은 나라들의 반발이 있었습니다.'},
-        {t:'자율을 존중한다',fx:{pop:4,pol:-4,dip:3},res:'(가상) 연맹이 화목해졌으나 결정은 느려졌습니다.'}]}
-  ]
-};
-
-/* 돌발 이벤트(모두 가상) */
-var RAND=[
-  {t:'가뭄이 들었다',q:'백성이 굶주리고 있습니다.',c:[
-    {t:'곳간을 열어 백성을 구한다',fx:{eco:-6,pop:7},res:'백성이 왕의 은혜에 감사했습니다.'},
-    {t:'세금을 그대로 거둔다',fx:{eco:5,pop:-8},res:'곳간은 지켰지만 원성이 높아졌습니다.'}]},
-  {t:'풍년이 들었다',q:'올해는 곡식이 넘칩니다.',c:[
-    {t:'축제를 열어 함께 기뻐한다',fx:{pop:7,eco:-2},res:'온 나라가 흥겨웠습니다.'},
-    {t:'곡식을 저장하고 군량으로 쓴다',fx:{eco:6,mil:4},res:'든든한 비축이 생겼습니다.'}]},
-  {t:'귀족들이 세력 다툼을 벌인다',q:'궁궐 안이 둘로 갈라졌습니다.',c:[
-    {t:'한쪽을 편들어 힘을 실어 준다',fx:{pol:6,pop:-3},res:'결말은 빨랐지만 반대편의 원한을 샀습니다.'},
-    {t:'양쪽을 불러 타협시킨다',fx:{pol:2,dip:2},res:'시간이 걸렸지만 큰 싸움은 피했습니다.'}]},
-  {t:'이웃 나라 사절이 찾아왔다',q:'선물과 함께 우호를 청합니다.',c:[
-    {t:'후하게 대접하고 동맹을 논의한다',fx:{dip:7,eco:-3},res:'외교 관계가 한결 좋아졌습니다.'},
-    {t:'정중히 돌려보낸다',fx:{dip:-2,pol:2},res:'나라의 자존심은 지켰습니다.'}]},
-  {t:'역병이 돌았다',q:'마을마다 환자가 늘고 있습니다.',c:[
-    {t:'의원을 보내고 곡식을 푼다',fx:{eco:-5,pop:6},res:'피해가 줄고 민심이 모였습니다.'},
-    {t:'마을을 막아 퍼짐을 차단한다',fx:{pop:-4,pol:2},res:'확산은 막았으나 원망이 남았습니다.'}]},
-  {t:'변경에서 소규모 침입이 있었다',q:'국경 마을이 약탈당했습니다.',c:[
-    {t:'군대를 보내 응징한다',fx:{mil:4,eco:-3,land:2},res:'침입은 사라졌지만 비용이 들었습니다.'},
-    {t:'성을 쌓고 방비를 굳힌다',fx:{mil:2,eco:-2,pop:3},res:'백성이 안심했습니다.'}]},
-  {t:'새로운 인재를 발견했다',q:'지방에 뛰어난 학자가 있다고 합니다.',c:[
-    {t:'신분에 상관없이 불러 쓴다',fx:{pol:5,pop:3},res:'새로운 바람이 불었습니다.'},
-    {t:'귀족 추천을 거치게 한다',fx:{pol:1,dip:1},res:'절차는 지켰으나 큰 변화는 없었습니다.'}]}
-];
-
-var S=null;
-
-function clamp(n){return Math.max(0,Math.min(100,n));}
-function r(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function setStep(i){STEPS.innerHTML=STEP_NAMES.map(function(n,k){return '<span class="'+(k===i?'on':'')+'">'+(k+1)+'. '+n+'</span>';}).join('');}
-function show(h){STAGE.innerHTML=h;window.scrollTo(0,0);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function pick(a){return a[rnd(a.length)];}
+function chance(p){return Math.random()<p;}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
-function portrait(color,label,crown){
-  return '<svg width="96" height="110" viewBox="0 0 96 110" role="img" aria-label="'+label+' 초상 그림">'+
-  '<rect x="2" y="2" width="92" height="106" rx="8" fill="#1b1410" stroke="'+color+'" stroke-width="3"/>'+
-  '<path d="M14 104c2-30 16-40 34-40s32 10 34 40z" fill="'+color+'" opacity=".85"/>'+
-  '<circle cx="48" cy="44" r="18" fill="#e9cfa8"/>'+
-  (crown?'<path d="M28 30l6-14 7 9 7-12 7 12 7-9 6 14z" fill="#d8b45a" stroke="#8a6a2a"/>':'<path d="M30 34c0-14 36-14 36 0l-6-6h-24z" fill="#2a1f17"/>')+
-  '<circle cx="42" cy="45" r="2" fill="#2a1f17"/><circle cx="54" cy="45" r="2" fill="#2a1f17"/>'+
-  '<path d="M43 53q5 4 10 0" stroke="#7a4a2a" fill="none" stroke-width="1.6"/></svg>';
+var KD={
+ goguryeo:{name:'고구려',color:'#c9573f',desc:'군사력·기병·정복 전쟁·넓은 영토. 단점: 외교가 서툴고 사방에 적이 많음.',res:{g:90,f:100,m:70,p:55,s:55,k:60,l:60},st:{wis:6,lead:8,pol:5,dip:4,cha:5,amb:8},pos:[150,82],poly:'60,20 240,20 260,120 200,150 120,150 50,110',cap:'평양성'},
+ baekje:{name:'백제',color:'#5b87b5',desc:'외교·해상 무역·문화·기술 발전. 단점: 북쪽 압박과 귀족 간 갈등.',res:{g:120,f:90,m:50,p:60,s:55,k:55,l:45},st:{wis:8,lead:5,pol:6,dip:8,cha:7,amb:5},pos:[90,225],poly:'50,160 130,150 150,230 130,290 60,280 40,220',cap:'사비성'},
+ silla:{name:'신라',color:'#d8b45a',desc:'골품제·귀족 정치·왕권 강화. 단점: 초반 국력이 약하고 귀족 힘이 셈.',res:{g:90,f:100,m:50,p:65,s:65,k:50,l:35},st:{wis:7,lead:6,pol:8,dip:6,cha:6,amb:6},pos:[210,215],poly:'160,150 250,140 270,230 220,300 160,260 150,200',cap:'금성'},
+ gaya:{name:'가야',color:'#6fa86a',desc:'철 생산·무역·여러 소국의 연맹과 통합. 단점: 작은 영토, 약한 중앙 통제.',res:{g:140,f:90,m:40,p:55,s:45,k:40,l:20},st:{wis:7,lead:5,pol:5,dip:7,cha:7,amb:5},pos:[158,303],poly:'135,262 165,266 190,312 150,332 125,300',cap:'김해'}
+};
+var KEYS=['goguryeo','baekje','silla','gaya'];
+var LBL={g:'국고',f:'식량',m:'군사력',p:'민심',s:'안정도',k:'왕권',l:'영토',fame:'명성',hp:'건강',t:'기술'};
+var STN={wis:'지혜',lead:'통솔',pol:'정치력',dip:'외교력',cha:'매력',amb:'야망',hp:'건강',fame:'명성'};
+var PERS=['야심가','자비로운 왕','냉혹한 왕','지혜로운 왕','의심 많은 왕','호전적인 왕'];
+var GIVEN=['가람','해솔','무연','도하','이랑','달수','소율','하윤','태산','서린','나루','보라','이솔','다온','누리','한울','지담','유안','세온','바우','미르','아름','도진','연우'];
+var FAM=['해','고','부여','진','박','김','연','을','목','사'];
+var TECH=[['agri','농업','식량 생산 증가'],['iron','철기','군사력과 무역 수입 증가'],['arch','건축','성곽·건설 효율 증가'],['mil','군사','전투 능력 증가'],['med','의학','건강·역병 피해 완화']];
+var BUILD=[['farm','농경지',40,'식량 +6/년'],['store','창고',35,'식량 손실 방지, 기근 완화'],['market','시장',45,'국고 +5/년'],['forge','제철소',60,'군사력 +, 철 무역 +4/년'],['barracks','병영',50,'군사력 상한·회복 +'],['wall','성곽',55,'방어력 +, 침입 피해 감소'],['port','항구',55,'무역 +4/년, 외교 +'],['road','도로',40,'안정도 +, 이동·보급 +'],['palace','궁궐',70,'왕권 +, 명성 +']];
+var STRATS=[['front','정면 공격','병력이 많을 때 유리, 겨울에 불리'],['siege','포위','보급 소모가 크지만 성에 강함'],['ambush','매복','지형과 장군 능력이 중요'],['raid','기습','성공하면 크게 이득, 실패하면 큰 피해'],['retreat','후퇴 유인','피해는 적으나 얻는 것도 적음'],['supply','보급로 차단','시간이 걸리나 안전'],['fort','방어 진지 구축','적은 피해로 버티기']];
+
+/* 인물 초상 */
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
+function portrait(name,color,crown,sz){
+  var h=hash(name),robe=color||['#7a3a2a','#2d4a6b','#5a5a2a','#4a2d5a'][h%4],skin=['#e9cfa8','#ddbf94','#f0d8b4'][h%3],hair=['#2a1f17','#3a2a1c','#1a1a1a'][h%3],w=sz||64;
+  return '<svg width="'+w+'" height="'+Math.round(w*1.15)+'" viewBox="0 0 96 110" role="img" aria-label="'+esc(name)+' 초상 그림"><rect x="2" y="2" width="92" height="106" rx="8" fill="#1b1410" stroke="'+(color||'#d8b45a')+'" stroke-width="3"/>'+
+  '<path d="M14 104c2-30 16-40 34-40s32 10 34 40z" fill="'+robe+'" opacity=".9"/><path d="M40 66l8 14 8-14" stroke="#d8b45a" fill="none" stroke-width="2"/>'+
+  '<circle cx="48" cy="44" r="18" fill="'+skin+'"/>'+(crown?'<path d="M28 30l6-14 7 9 7-12 7 12 7-9 6 14z" fill="#d8b45a" stroke="#8a6a2a"/>':'<path d="M30 36c0-16 36-16 36 0l-5-7h-26z" fill="'+hair+'"/>')+
+  '<circle cx="42" cy="45" r="2" fill="#2a1f17"/><circle cx="54" cy="45" r="2" fill="#2a1f17"/><path d="M43 53q5 4 10 0" stroke="#7a4a2a" fill="none" stroke-width="1.6"/></svg>';
 }
 
-function mapSvg(){
-  var polys={goguryeo:'60,20 240,20 260,120 200,150 120,150 50,110',baekje:'50,160 130,150 150,230 130,290 60,280 40,220',silla:'160,150 250,140 270,230 220,300 160,260 150,200',gaya:'135,262 165,266 190,312 150,332 125,300'};
-  var pos={goguryeo:[150,82],baekje:[90,225],silla:[210,215],gaya:[158,303]};
-  var s='<svg viewBox="0 0 300 350" width="100%" style="max-height:380px" role="img" aria-label="삼국과 가야를 단순하게 그린 개략 지도"><rect width="300" height="350" fill="#1d2a3a" rx="8"/>';
-  Object.keys(polys).forEach(function(k){
-    var mine=S&&S.k===k, sc=1+(S?(S.land-KINGDOMS[k].land)/260:0);
-    var tr=mine?' style="transform:scale('+sc.toFixed(3)+');transform-box:fill-box;transform-origin:center;transition:.6s"':'';
-    s+='<polygon points="'+polys[k]+'" fill="'+KINGDOMS[k].color+'" fill-opacity="'+(mine?.85:.35)+'" stroke="'+(mine?'#fff':'#0008')+'" stroke-width="'+(mine?3:1.5)+'"'+tr+'/>';
-    s+='<text x="'+pos[k][0]+'" y="'+pos[k][1]+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" style="paint-order:stroke;stroke:#000;stroke-width:3px">'+KINGDOMS[k].name+'</text>';
-  });
-  return s+'<text x="150" y="344" text-anchor="middle" fill="#b9a98a" font-size="10">※ 실제 지도가 아닌 단순화한 개략도</text></svg>';
-}
+/* ================= 이벤트 데이터 (총 60개) =================
+ E(id,type,title,speaker,text,choices,opts)
+ type: R=돌발 H=역사 C=조건부 S=연속
+ choice: [라벨, 효과, 결과문, {next:id,in:년}]  */
+var EV=[];
+function E(id,type,title,sp,text,ch,o){o=o||{};o.id=id;o.type=type;o.title=title;o.sp=sp;o.text=text;o.ch=ch;EV.push(o);}
+/* 돌발(R) */
+E('r1','R','기근이 들었다','농관','"전하, 올해 비가 오지 않아 곡식이 말라 갑니다. 백성이 굶주리고 있습니다."',[['창고를 열어 백성을 구한다',{f:-35,p:7},'곳간은 비었지만 백성이 왕의 은혜를 칭송했습니다.'],['세금을 그대로 거둔다',{g:12,p:-9,s:-3},'국고는 지켰으나 원성이 높아졌습니다.'],['이웃 나라에 식량을 청한다',{f:25,fame:-3,s:-2},'식량은 얻었지만 이웃에게 약점을 보였습니다.']],{cond:function(G){return true;}});
+E('r2','R','큰 홍수','신하','"강이 넘쳐 논밭이 잠겼습니다. 제방을 쌓아야 합니다."',[['제방을 쌓는다',{g:-25,p:5,s:3},'큰 비용이 들었지만 다음 해 피해를 막았습니다.'],['피해 지역을 포기한다',{f:-20,p:-8},'비용은 아꼈으나 민심이 흔들렸습니다.']]);
+E('r3','R','전염병 유행','의원','"마을마다 열병이 돌고 있습니다. 서둘러 조치해야 합니다."',[['의원을 보내고 약재를 푼다',{g:-20,p:6,hp:2},'피해가 줄고 민심이 모였습니다.'],['마을을 막아 퍼짐을 차단한다',{p:-6,s:2},'확산은 막았으나 원망이 남았습니다.'],['기도와 제사로 달랜다',{p:-4,k:3},'효과는 적었지만 왕의 권위는 지켰습니다.']]);
+E('r4','R','궁궐에 불이 났다','신하','"전하, 서쪽 전각에서 불이 번지고 있습니다!"',[['불을 끄고 직접 진두지휘한다',{hp:-4,fame:4,g:-10},'왕의 용기가 소문이 되었습니다.'],['안전한 곳으로 피한다',{k:-4,g:-15},'큰 피해는 없었지만 왕의 권위가 약간 떨어졌습니다.']]);
+E('r5','R','광산 발견','광산 관리','"전하! 산에서 질 좋은 철광석 광맥이 발견되었습니다."',[['나라에서 직접 채굴한다',{g:25,m:4},'철을 얻어 국고와 군사력이 늘었습니다.'],['상인에게 채굴권을 판다',{g:40,s:-2},'큰돈이 들어왔지만 이익을 놓쳤다는 말이 돌았습니다.']]);
+E('r6','R','대풍년','농관','"올해는 곡식이 넘쳐납니다. 곳간이 가득 찼습니다."',[['잔치를 열어 함께 기뻐한다',{p:8,f:-10,fame:3},'온 나라가 흥겨웠습니다.'],['곡식을 저장한다',{f:40},'든든한 비축이 생겼습니다.']]);
+E('r7','R','도적떼 출몰','지방관','"산속의 도적떼가 마을을 약탈하고 있습니다."',[['군대를 보내 토벌한다',{m:-3,s:4,p:3,g:-8},'도적을 소탕해 지방이 안정되었습니다.'],['도적의 우두머리를 회유한다',{g:-12,s:2},'일부는 병사가 되었고 일부는 흩어졌습니다.']]);
+E('r8','R','이웃 나라 사절','외교관','"이웃 나라 사절이 선물을 들고 우호를 청합니다."',[['후하게 대접하고 관계를 다진다',{g:-10,fame:4,dip:6},'외교 관계가 좋아졌습니다.'],['정중히 돌려보낸다',{k:2,dip:-2},'나라의 자존심은 지켰습니다.']]);
+E('r9','R','숨겨진 인재 발견','신하','"지방에 뛰어난 인재가 있다고 합니다. 신분은 낮으나 재주가 비상합니다."',[['신분에 상관없이 등용한다',{s:-2,p:3,addNoble:1},'새로운 인재가 조정에 합류했습니다.'],['귀족의 추천을 거치게 한다',{s:2},'절차를 지켜 귀족들은 만족했습니다.']]);
+E('r10','R','전설의 유물 발견','학자','"옛 무덤에서 신비로운 칼이 출토되었습니다. 하늘이 내린 징표라 합니다."',[['왕권의 상징으로 삼는다',{k:8,fame:5},'왕의 권위가 크게 높아졌습니다.'],['종묘에 바친다',{p:5,s:3},'백성의 신앙심이 커졌습니다.'],['금속을 녹여 무기를 만든다',{m:5,fame:-3},'실리는 챙겼지만 비난이 있었습니다.']]);
+E('r11','R','민간 영웅의 탄생','지방관','"한 농민이 홀로 침입자를 막아 마을을 구했다고 합니다."',[['불러 상을 내리고 장수로 삼는다',{p:6,addGen:1,g:-8},'백성은 환호했고 새 장수가 생겼습니다.'],['상금만 내린다',{p:3,g:-4},'백성이 소박한 상에 만족했습니다.']]);
+E('r12','R','왕에 대한 소문','신하','"저잣거리에 전하에 대한 소문이 돌고 있습니다."',[['진상을 밝혀 소문을 바로잡는다',{g:-5,fame:3,s:2},'소문이 가라앉았습니다.'],['소문을 퍼뜨린 자를 벌한다',{k:4,p:-6},'입은 막았으나 두려움이 퍼졌습니다.'],['웃어넘긴다',{fame:-2,p:2},'너그러운 왕이라는 평이 생겼습니다.']]);
+E('r13','R','지방 세력의 독립 움직임','지방관','"먼 고을의 호족이 세금을 거부하며 독립을 말하고 있습니다."',[['군대를 보낸다',{m:-5,l:2,k:5,p:-3},'호족을 굴복시켰습니다.'],['관직을 주어 달랜다',{k:-3,s:3,g:-8},'일단 달랬으나 선례가 되었습니다.'],['못 본 척한다',{l:-4,k:-6},'고을이 사실상 독립해 버렸습니다.']]);
+E('r14','R','천재 장군의 등장','장수','"전하, 군영에 전략에 뛰어난 젊은 장수가 있습니다."',[['대장군으로 발탁한다',{addGen:2,s:-2,m:3},'뛰어난 장군이 군을 이끌게 되었습니다.'],['공을 더 세운 뒤 쓴다',{addGen:1},'기다린 끝에 무난한 장수가 되었습니다.']]);
+E('r15','R','큰 지진','신하','"땅이 크게 흔들려 성벽과 집들이 무너졌습니다."',[['복구에 나라의 돈을 쓴다',{g:-30,p:7},'복구가 빨라 민심이 안정되었습니다.'],['백성이 스스로 복구하게 한다',{p:-8,s:-3},'복구가 더뎌 원성이 생겼습니다.']]);
+E('r16','R','상인 대행렬','상인','"먼 나라 상인들이 비단과 진귀한 물건을 싣고 왔습니다."',[['관세를 낮춰 무역을 장려한다',{g:18,fame:2},'교역이 늘어 국고가 불었습니다.'],['관세를 높여 이익을 챙긴다',{g:28,dip:-3},'당장은 이득이었으나 상인이 줄었습니다.']]);
+E('r17','R','왕이 병에 걸렸다','의원','"전하, 옥체가 편치 않으십니다. 휴식이 필요합니다."',[['정사를 미루고 쉰다',{hp:6,s:-3},'건강을 되찾았지만 정사가 밀렸습니다.'],['무리하여 정사를 돌본다',{hp:-8,k:3},'위엄은 지켰으나 몸이 상했습니다.']],{cond:function(G){return G.king.hp<80;}});
+E('r18','R','비밀 조직의 등장','밀정','"도성에 정체를 알 수 없는 비밀 조직이 모이고 있다 합니다."',[['밀정을 풀어 뿌리를 뽑는다',{g:-10,s:5,k:3},'조직을 해체하고 위협을 줄였습니다.'],['조직의 우두머리를 만난다',{s:-3,fame:2,addNoble:1},'뜻밖의 협력자를 얻었습니다.'],['모른 척한다',{s:-6,k:-4},'조직이 점점 커졌습니다.']]);
+E('r19','R','왕실의 비밀','궁녀','"전하, 선왕께서 남기신 비밀 문서가 발견되었습니다."',[['공개한다',{fame:4,s:-5},'왕실의 진실이 알려져 파문이 일었습니다.'],['불태워 없앤다',{k:3},'비밀은 묻혔습니다.'],['몰래 읽고 간직한다',{k:5,fame:-1},'왕은 누구도 모르는 힘을 얻었습니다.']]);
+E('r20','R','변경 침입','변방 장수','"국경 마을이 약탈당했습니다! 이웃의 소규모 군대입니다."',[['군대를 보내 응징한다',{m:-4,g:-10,l:2,p:4},'침입을 물리쳤으나 비용이 들었습니다.'],['성을 쌓고 방비를 굳힌다',{g:-15,s:3,p:2},'백성이 안심했습니다.'],['항의 사절을 보낸다',{dip:3,p:-4},'외교로 풀었으나 약하다는 평이 났습니다.']]);
+/* 역사(H) */
+E('h1','H','광개토태왕의 정복 활동','장수','"전하, 북쪽과 서쪽의 이웃들이 약해졌습니다. 지금 나서야 합니다."',[['대군을 일으켜 영토를 넓힌다',{m:-6,l:8,fame:6,p:-3,g:-20},'(가상) 영토가 크게 넓어졌지만 병사와 백성의 부담이 컸습니다.'],['내치를 다지고 때를 기다린다',{g:15,p:4,k:2},'(가상) 나라는 안정되었지만 기회를 놓쳤다는 말도 나왔습니다.']],{k:['goguryeo'],fact:'광개토태왕(재위 391~413)은 북쪽과 서쪽으로 영토를 크게 넓힌 것으로 알려져 있습니다.'});
+E('h2','H','평양 천도와 남진 정책','신하','"도읍을 평양으로 옮기고 남쪽으로 나아가자는 상소가 올라왔습니다."',[['평양으로 천도한다',{l:6,g:-25,s:-6,p:-3,fame:4},'(가상) 새 도읍이 번영했지만 옛 도읍 귀족이 크게 반발했습니다.'],['국내성을 지킨다',{s:6,l:-1},'(가상) 귀족은 안심했으나 남쪽 진출 기회를 놓쳤습니다.']],{k:['goguryeo'],fact:'장수왕은 427년 도읍을 국내성에서 평양으로 옮기고 남쪽으로 세력을 넓혔습니다.'});
+E('h3','H','수나라 대군의 침입','을지 장군(가상)','"수나라가 대군을 이끌고 쳐들어왔습니다! 어떻게 맞서시겠습니까?"',[['유인 작전으로 깊숙이 끌어들인다',{m:-6,p:-4,g:-20,fame:8,l:3},'(가상) 적이 지쳐 큰 승리를 거두었지만 전쟁터가 된 지역의 피해가 컸습니다.'],['성문을 닫고 성을 지킨다',{m:-2,p:3,g:-12,s:2},'(가상) 피해는 줄였으나 적이 오래 머물러 백성이 고단했습니다.']],{k:['goguryeo'],fact:'612년 수나라가 대군을 이끌고 고구려를 침입했으나 크게 패했습니다(살수대첩, 을지문덕).'});
+E('h4','H','안시성 전투','성주(가상)','"당나라 군대가 성을 에워쌌습니다. 구원이 필요합니다."',[['구원군을 보낸다',{m:-5,p:6,fame:5},'(가상) 구원군과 성민이 힘을 모아 성을 지켰습니다.'],['식량만 보내고 성의 힘에 맡긴다',{f:-15,p:2,m:1},'(가상) 성은 버텼지만 왕의 지원이 부족하다는 불만도 나왔습니다.']],{k:['goguryeo'],fact:'645년 당나라의 침입 때 안시성 군민은 오랜 공격을 끝내 막아 냈다고 전해집니다.'});
+E('h5','H','근초고왕의 북진','장수','"전하, 북쪽의 평양성을 칠 기회가 왔다 합니다."',[['군사를 모아 북진한다',{m:-5,l:7,fame:6,g:-20},'(가상) 영토가 넓어졌지만 국경 방어 부담이 커졌습니다.'],['방어를 굳히고 교역에 힘쓴다',{g:25,m:2,p:3},'(가상) 교역으로 부유해졌으나 팽창 기회는 줄었습니다.']],{k:['baekje'],fact:'4세기 후반 백제 근초고왕 때 백제는 북쪽으로 진출해 고구려의 평양성을 공격했고 고국원왕이 전사했습니다.'});
+E('h6','H','웅진으로 천도','신하','"한성이 위태롭습니다. 남쪽 웅진으로 도읍을 옮겨야 합니다."',[['웅진으로 옮겨 나라를 지킨다',{s:-5,g:-20,p:-2,k:3},'(가상) 나라는 이어졌으나 귀족 사이에서 갈등이 커졌습니다.'],['끝까지 한성을 지킨다',{m:-8,l:-6,fame:3},'(가상) 용맹은 빛났으나 피해가 컸습니다.']],{k:['baekje'],fact:'475년 한성이 고구려에 함락되자 백제는 웅진으로 도읍을 옮겼습니다.'});
+E('h7','H','사비로의 천도','성왕(가상)','"웅진은 좁습니다. 넓고 풍요로운 사비로 도읍을 옮깁시다."',[['사비로 옮긴다',{g:-20,f:30,p:4,fame:4},'(가상) 새 도읍이 번영했지만 비용이 컸습니다.'],['지금 도읍을 유지한다',{s:3,g:5},'(가상) 안정은 지켰으나 성장은 더뎠습니다.']],{k:['baekje'],fact:'538년 백제 성왕은 도읍을 웅진에서 사비로 옮기고 나라를 정비했습니다.'});
+E('h8','H','왜와의 교류','외교관','"바다 건너 왜와의 교류가 활발합니다. 기술자와 학자를 보낼까요?"',[['학자와 기술자를 보낸다',{g:15,fame:5,dip:6},'(가상) 문화가 퍼지고 교역이 늘었습니다.'],['기술은 지키고 물건만 판다',{g:25,fame:-2},'(가상) 이익은 컸으나 우호는 얕았습니다.']],{k:['baekje'],fact:'백제는 일본열도의 왜와 활발히 교류하며 문화와 기술을 전한 것으로 알려져 있습니다.'});
+E('h9','H','불교 공인','학자','"전하, 불교를 인정하면 백성이 하나로 모일 것입니다. 하지만 귀족들은 반대합니다."',[['불교를 공인한다',{p:8,k:4,s:-4,fame:3},'(가상) 백성이 하나로 모이고 왕권이 강해졌습니다.'],['전통 신앙을 지킨다',{s:5,p:-3},'(가상) 귀족과는 화목했으나 백성의 불만이 생겼습니다.']],{k:['silla'],fact:'법흥왕 때(527년) 이차돈의 순교를 계기로 신라는 불교를 공인했습니다.'});
+E('h10','H','한강 유역 차지','장수','"한강 하류가 비어 있습니다. 서해로 나가는 길을 얻을 기회입니다."',[['동맹을 깨고 차지한다',{l:8,g:25,dip:-10,fame:5,m:-3},'(가상) 영토와 부는 크게 늘었지만 옛 동맹이 등을 돌렸습니다.'],['동맹과 나누어 갖는다',{l:3,dip:6,g:8},'(가상) 신뢰는 지켰지만 얻은 땅은 적었습니다.']],{k:['silla'],fact:'진흥왕은 553년 한강 하류 지역을 차지해 서해로 나아가는 길을 얻었습니다.'});
+E('h11','H','골품제 정비','귀족','"신분에 따라 관직과 의복을 정하는 제도를 세우면 질서가 잡힐 것입니다."',[['제도를 세운다',{s:7,k:5,p:-5},'(가상) 질서는 생겼으나 낮은 신분의 불만이 커졌습니다.'],['능력에 따라 등용한다',{p:5,s:-5,k:-2},'(가상) 인재는 모였으나 귀족이 반발했습니다.']],{k:['silla'],fact:'신라는 골품제라는 신분 제도로 관직과 생활을 제한한 것으로 알려져 있습니다.'});
+E('h12','H','화랑도 정비','장수','"청년들을 모아 심신을 단련하는 조직을 키우면 인재가 모일 것입니다."',[['화랑도를 크게 키운다',{m:6,g:-12,p:4,fame:3},'(가상) 젊은 인재가 모여 군의 기둥이 되었습니다.'],['귀족 자제만 받는다',{s:4,m:3},'(가상) 귀족의 지지를 얻었습니다.']],{k:['silla'],fact:'신라 진흥왕 때 화랑도가 국가 조직으로 정비되었다고 알려져 있습니다.'});
+E('h13','H','철의 교역','상인','"우리 철을 달라는 나라들이 줄을 섭니다. 얼마나 팔까요?"',[['철 교역을 크게 늘린다',{g:40,dip:5,m:-3},'(가상) 곳간이 가득 찼지만 이웃의 경계심도 커졌습니다.'],['철을 무기로 돌린다',{m:8,g:-5},'(가상) 군대가 튼튼해졌으나 교역 수입이 줄었습니다.']],{k:['gaya'],fact:'가야는 질 좋은 철을 생산해 이웃 나라들과 널리 교역했습니다.'});
+E('h14','H','신라의 압박','신하','"신라가 군대를 모으고 있습니다. 항복을 권하는 사신이 왔습니다."',[['협상으로 나라를 합친다',{p:3,s:-6,l:-5,dip:4},'(가상) 백성의 피해는 적었지만 왕의 권한이 줄었습니다.'],['끝까지 맞서 싸운다',{m:5,p:-8,g:-15,fame:5},'(가상) 자존심은 지켰지만 나라가 크게 흔들렸습니다.']],{k:['gaya'],fact:'532년 금관가야는 신라에 항복했고, 562년 대가야도 신라에 멸망했습니다.'});
+E('h15','H','가야 연맹의 운영','신하','"여러 소국의 왕들이 각자 뜻을 달리하고 있습니다."',[['연맹을 하나로 묶는다',{k:7,s:3,dip:-3,p:-2},'(가상) 중앙 통제가 강해졌으나 작은 나라들이 반발했습니다.'],['자율을 존중한다',{p:4,k:-4,dip:4},'(가상) 연맹이 화목해졌으나 결정은 느려졌습니다.']],{k:['gaya'],fact:'가야는 하나의 통일 왕국이 아니라 여러 소국이 연맹을 이룬 형태였습니다.'});
+E('h16','H','남제로 사신을 보내다','외교관','"먼 중국 왕조에 사신을 보내면 이름을 널리 알릴 수 있습니다."',[['사신단을 보낸다',{g:-15,fame:8,dip:6},'(가상) 나라의 이름이 널리 알려졌습니다.'],['국내 안정에 힘쓴다',{s:4,p:2},'(가상) 내치가 단단해졌습니다.']],{k:['gaya'],fact:'대가야는 479년 중국 남제에 사신을 보냈다고 전해집니다.'});
+E('h17','H','나제동맹','외교관','"고구려의 남진이 거셉니다. 이웃과 손을 잡자는 제안이 왔습니다."',[['동맹을 맺는다',{dip:8,m:3,fame:2,ally:1},'(가상) 든든한 우군이 생겨 국경이 안정되었습니다.'],['홀로 맞선다',{m:-3,dip:-4,k:2},'(가상) 자존심은 지켰으나 홀로 상대하기 버거웠습니다.']],{k:['baekje','silla'],fact:'433년 백제와 신라는 고구려의 남진에 맞서 동맹을 맺었습니다(나제동맹).'});
+E('h18','H','중국 왕조와의 사신 교류','외교관','"중국 왕조에서 사신이 왔습니다. 책봉과 교류를 청합니다."',[['사신을 맞아 교류한다',{fame:5,dip:5,g:-8},'(가상) 선진 문물이 들어오고 이름이 알려졌습니다.'],['관계를 맺지 않는다',{k:2,fame:-2},'(가상) 독자 노선을 지켰습니다.']],{fact:'삼국과 가야는 중국 왕조와 사신을 주고받으며 문물을 교류했습니다.'});
+E('h19','H','불교의 전래','승려','"서쪽에서 온 승려가 새 가르침을 전하고 있습니다."',[['절을 세우고 환영한다',{p:6,fame:4,g:-12,k:2},'(가상) 불교가 퍼져 나라의 문화가 넓어졌습니다.'],['지켜보며 신중히 한다',{s:3},'(가상) 급한 변화 없이 나라가 안정되었습니다.']],{k:['goguryeo','baekje'],fact:'고구려는 372년 전진에서, 백제는 384년 동진에서 불교를 받아들였다고 알려져 있습니다.'});
+/* 조건부(C) */
+E('c1','C','귀족 반란','반란 소식','"전하! 귀족들이 사병을 모아 반란을 일으켰습니다!"',[['군대로 진압한다',{m:-10,s:6,k:6,p:-4,fame:2},'반란을 누르고 왕권을 세웠습니다.'],['반란 우두머리와 협상한다',{s:-3,k:-6,g:-15},'반란은 가라앉았으나 왕권이 약해졌습니다.'],['왕위를 양보하는 척 시간을 번다',{k:-10,s:3,fame:-3},'위기를 넘겼으나 큰 굴욕이었습니다.']],{cond:function(G){return G.r.s<35;}});
+E('c2','C','민란 발생','지방관','"굶주린 백성이 관아를 부수고 있습니다!"',[['곡식을 풀어 달랜다',{f:-30,p:12,s:3},'백성이 가라앉고 신뢰가 쌓였습니다.'],['무력으로 진압한다',{m:-4,p:-10,s:3,k:3},'반란은 끝났으나 원한이 남았습니다.']],{cond:function(G){return G.r.p<30;}});
+E('c3','C','국고가 바닥났다','재상','"전하, 곳간이 비어 관리들의 녹봉도 줄 수 없습니다."',[['세금을 올린다',{g:35,p:-8},'국고는 채웠으나 민심이 나빠졌습니다.'],['궁궐 지출을 줄인다',{g:20,k:-4,fame:-2},'허리띠를 졸라맸습니다.'],['귀족에게 헌납을 청한다',{g:30,s:-4,k:-2},'귀족이 도왔지만 대가를 요구할 것입니다.']],{cond:function(G){return G.r.g<15;}});
+E('c4','C','왕권 강화의 기회','재상','"귀족들의 힘이 꺾였습니다. 지금이 왕권을 세울 기회입니다."',[['관제를 개혁한다',{k:10,s:-3,p:2,fame:3},'왕권이 크게 세워졌습니다.'],['귀족과 타협한다',{s:5,k:2},'안정은 얻었으나 개혁은 미뤄졌습니다.']],{cond:function(G){return G.r.k>70&&G.r.s>50;}});
+E('c5','C','왕비의 정치 간섭','왕비','"전하, 제 가문 사람들을 중요한 자리에 앉히면 힘이 되어 드리겠습니다."',[['요청을 들어준다',{s:4,k:-5,pol:1},'외척이 힘을 얻었습니다.'],['단호히 거절한다',{k:4,s:-4},'왕비와 가문이 불만을 품었습니다.']],{cond:function(G){return !!G.family.queen&&G.r.k<55;}});
+E('c6','C','후계자 갈등','신하','"왕자님들 사이에 후계 문제로 다툼이 일고 있습니다."',[['후계자를 분명히 정한다',{k:5,s:2},'혼란은 줄었으나 탈락한 왕자가 불만을 품었습니다.'],['공평히 경쟁시킨다',{s:-4,fame:2},'경쟁이 치열해져 갈등이 깊어졌습니다.'],['한 왕자를 멀리 보낸다',{s:3,k:3,fame:-2},'갈등은 줄었으나 비정하다는 말이 돌았습니다.']],{cond:function(G){return G.family.kids.length>=2;}});
+E('c7','C','명성이 불러온 사절','외교관','"왕의 명성을 듣고 먼 나라에서 사절이 찾아왔습니다."',[['교역과 동맹을 맺는다',{g:20,dip:8,fame:2},'새 교역 상대를 얻었습니다.'],['기술자를 청한다',{t:1,g:-5},'새로운 기술이 전해졌습니다.']],{cond:function(G){return G.king.fame>60;}});
+E('c8','C','군부의 야심','대장군','"전하, 군이 이렇게 강한데 어찌 이웃을 두고만 보십니까."',[['전쟁을 준비한다',{m:3,g:-15,p:-4,fame:3},'군의 사기가 올랐습니다.'],['군의 요구를 눌러 둔다',{k:3,m:-3,s:-2},'군부가 불만을 품었습니다.']],{cond:function(G){return G.r.m>75;}});
+E('c9','C','장군의 쿠데타 음모','밀정','"전하, 대장군이 은밀히 군사를 모으고 있다는 소문입니다."',[['선제로 체포한다',{k:5,m:-6,s:-3},'음모를 막았으나 군의 사기가 꺾였습니다.'],['대장군을 불러 직접 확인한다',{s:3,k:-2},'오해로 판명 났지만 불씨는 남았습니다.'],['못 들은 척한다',{k:-8,s:-6},'쿠데타 위협이 커졌습니다.']],{cond:function(G){return G.gens.length>0&&G.r.k<45;}});
+E('c10','C','암살 시도','호위무사','"전하, 자객이 침실에 숨어 있었습니다!"',[['범인을 심문한다',{k:3,s:-2,fame:2},'배후의 단서를 찾았습니다.'],['호위를 늘리고 궁에 틀어박힌다',{g:-10,fame:-3,hp:2},'안전은 지켰으나 용기 없다는 평이 돌았습니다.'],['몸소 자객을 제압한다',{hp:-6,fame:6},'왕의 용맹이 널리 알려졌습니다.']],{cond:function(G){return G.r.k<35&&G.r.s<45;},danger:1});
+E('c11','C','독살 시도','궁녀','"전하, 수라상의 음식에 독이 들어 있었습니다."',[['요리사와 궁인을 모두 조사한다',{s:-3,k:3,hp:2},'배후를 밝혀 처단했습니다.'],['조용히 덮고 은밀히 조사한다',{k:2,s:2},'소문 없이 일을 처리했습니다.']],{cond:function(G){return G.r.k<40&&G.family.kids.length>0&&G.r.s<50;},danger:1});
+E('c12','C','식량 위기 후의 불만','농관','"몇 해째 흉년이라 곳곳에서 불만이 터져 나옵니다."',[['대대적으로 곡식을 푼다',{f:-25,p:10,s:3},'민심이 안정되었습니다.'],['관리를 처벌해 책임을 묻는다',{p:4,s:-3,k:2},'분노가 관리로 향했습니다.']],{cond:function(G){return G.r.f<20;}});
+/* 연속(S) */
+E('s1','S','수상한 상인','상인','"먼 곳에서 온 상인이 전하를 뵙고 싶다 합니다. 귀한 물건이 있다고 합니다."',[['만나 본다',{g:10,fame:1},'상인은 진귀한 물건과 함께 "이웃 나라의 비밀"을 암시했습니다.',{next:'s1b',in:1}],['돌려보낸다',{k:1},'상인은 조용히 사라졌습니다.']],{chain:1});
+E('s1b','S','상인의 밀서','상인','"이것은 한 귀족이 이웃 나라와 주고받은 편지입니다. 사실이라면 큰일입니다."',[['귀족을 조사한다',{s:-3,k:3},'편지는 진짜였습니다. 배신자를 찾아냈습니다.',{next:'s1c',in:1}],['밀서를 무시한다',{k:-3},'(가상) 불씨는 남았습니다.']],{chain:1,hidden:1});
+E('s1c','S','배신자의 최후','밀정','"배신한 귀족을 어찌 처리하시겠습니까?"',[['공개 처벌한다',{k:8,s:-4,fame:3},'본보기가 되어 왕권이 올랐습니다.'],['은밀히 사면하고 이용한다',{s:3,dip:4},'귀족은 충성을 맹세하고 이웃의 정보를 넘겼습니다.']],{chain:1,hidden:1});
+E('s2','S','떠돌이 의원','의원','"먼 곳에서 온 의원이 신기한 약을 판다고 합니다."',[['불러서 약을 시험한다',{hp:3,g:-6},'약이 몸에 이로워 보입니다.',{next:'s2b',in:2}],['쫓아낸다',{k:1},'의원은 떠났습니다.']],{chain:1});
+E('s2b','S','의원의 청','의원','"전하의 건강이 좋아졌으니, 제게 약방을 열게 해 주십시오."',[['약방과 의학교를 세운다',{g:-15,hp:5,p:5,t:1},'백성의 건강이 좋아지고 의학이 발전했습니다.'],['약방만 허락한다',{g:-5,hp:2},'작은 약방이 문을 열었습니다.']],{chain:1,hidden:1});
+E('s3','S','접경 마을 분쟁','지방관','"접경의 두 마을이 물 때문에 다투고 있습니다. 이웃 나라 백성도 섞여 있습니다."',[['공정하게 중재한다',{dip:3,p:3},'분쟁이 가라앉았습니다.'],['우리 마을 편을 든다',{p:3,dip:-5},'이웃의 항의가 이어졌습니다.',{next:'s3b',in:2}]],{chain:1});
+E('s3b','S','이웃의 보복','변방 장수','"이웃 나라가 우리 편들기에 항의해 군대를 모으고 있습니다."',[['군대를 보내 맞선다',{m:-6,p:-3,l:1,fame:2},'작은 충돌 끝에 휴전했습니다.'],['사과 사절을 보낸다',{dip:3,g:-15,fame:-3},'체면을 구겼으나 전쟁은 피했습니다.']],{chain:1,hidden:1});
+E('s4','S','수상한 별똥별','학자','"전하, 하늘에 불길한 별이 떨어졌습니다. 백성들이 두려워합니다."',[['제사를 올려 백성을 달랜다',{g:-8,p:6,k:2},'민심이 안정되었습니다.'],['과학적으로 설명한다',{fame:3,p:-2},'학자들은 감탄했으나 백성은 반신반의했습니다.']],{});
+E('s5','S','왕자의 청','왕자','"아바마마, 저도 전장에 나가 공을 세우고 싶습니다."',[['허락한다',{m:2,fame:2,hp:0},'왕자가 전장에서 경험을 쌓았습니다.',{next:'s5b',in:2}],['불허한다',{k:2,s:2},'왕자는 불만스러워했으나 따랐습니다.']],{cond:function(G){return G.family.kids.length>0;}});
+E('s5b','S','왕자의 귀환','왕자','"아바마마, 제가 무사히 돌아왔습니다."',[['공을 치하하고 후계자 후보로 삼는다',{k:3,s:2,fame:2},'왕자의 명성이 높아졌습니다.'],['여전히 어리다며 더 가르친다',{s:2},'왕자는 겸손을 배웠습니다.']],{chain:1,hidden:1});
 
-function statBars(){
-  return STATS.map(function(a){var v=S[a[0]];return '<div class="stat"><div class="lab"><span>'+a[1]+'</span><b>'+v+'</b></div><div class="bar"><i class="'+(v<25?'low':'')+'" style="width:'+v+'%"></i></div></div>';}).join('');
-}
-function topbar(){return '<div class="topbar"><span><b>'+KINGDOMS[S.k].name+'</b>의 왕</span><span>재위 <b>'+S.reign+'</b>년</span><span>나이 <b>'+S.age+'</b>세</span><span>영토 <b>'+S.land+'</b></span><span>후계자 <b>'+S.heir.name+'</b></span></div>';}
+/* ================= 게임 상태 ================= */
+var G=null,UI={tab:'kingdom',mode:'history',view:'start',ev:null,war:null,msg:''};
+var SAVE='team2_gunju_save';
 
-function applyFx(fx){
-  var out=[];
+function makePerson(role,age){return {name:pick(FAM)+pick(GIVEN),role:role,age:age,wis:3+rnd(6),lead:3+rnd(6),loy:40+rnd(50),amb:20+rnd(70)};}
+function newGame(mode,k){
+  var K=KD[k],base=JSON.parse(JSON.stringify(K.res)),st=JSON.parse(JSON.stringify(K.st));
+  var pers=pick(PERS);
+  if(pers==='야심가')st.amb+=2;if(pers==='자비로운 왕')st.cha+=2;if(pers==='냉혹한 왕')st.pol+=2;if(pers==='지혜로운 왕')st.wis+=2;if(pers==='호전적인 왕')st.lead+=2;if(pers==='의심 많은 왕')st.dip-=1;
+  Object.keys(st).forEach(function(x){st[x]=clamp(st[x]+rnd(3)-1,1,10);});
+  if(mode==='survival'){base.g-=30;base.p-=10;base.s-=10;}
+  G={mode:mode,k:k,year:1,season:0,ap:2,fatigue:0,
+    king:{name:pick(FAM)+pick(GIVEN),age:20+rnd(8),pers:pers,wis:st.wis,lead:st.lead,pol:st.pol,dip:st.dip,cha:st.cha,amb:st.amb,hp:90,fame:30+st.cha*2,reign:0,num:1},
+    r:base,builds:{},tech:{agri:1,iron:1,arch:1,mil:1,med:1},
+    family:{queen:{name:pick(FAM)+pick(GIVEN),age:18+rnd(8),house:pick(['귀족','호족','왕족'])},kids:[],heir:-1},
+    nobles:[makePerson('귀족',30+rnd(25)),makePerson('귀족',30+rnd(25)),makePerson('귀족',30+rnd(25))],
+    gens:[makePerson('장군',28+rnd(20))],cmd:0,govs:[],
+    rel:{},used:{},pending:[],dynasty:[],chronicle:[],wins:0,losses:0,landStart:K.res.l,trade:{},peaceYears:0,unrest:0,maxL:K.res.l,cause:''};
+  KEYS.forEach(function(x){if(x!==k)G.rel[x]={pow:30+rnd(40),rel:rnd(40)-20,ally:false,war:false,marry:false,trade:false,land:KD[x].res.l};});
+  G.chronicle.push({v:0,t:'제1대 왕 '+G.king.name+'이(가) '+KD[k].name+'의 왕으로 즉위했다.'});
+}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({G:G}));return true;}catch(e){return false;}}
+function load(){try{var s=localStorage.getItem(SAVE);if(!s)return false;G=JSON.parse(s).G;return !!G;}catch(e){return false;}}
+function hasSave(){try{return !!localStorage.getItem(SAVE);}catch(e){return false;}}
+
+/* ================= 유틸 ================= */
+var SEASON=['봄','여름','가을','겨울'];
+function seasonName(){return SEASON[G.season%4];}
+function bld(id){return G.builds[id]||0;}
+function totalTech(){var s=0;Object.keys(G.tech).forEach(function(k){s+=G.tech[k];});return s;}
+function powerOf(){return Math.round(G.r.m*0.6+G.r.l*0.5+G.tech.mil*3+G.tech.iron*2+bld('barracks')*4+bld('wall')*2);}
+function govNeed(){return Math.ceil(G.r.l/25);}
+function chips(){
+  var r=G.r;
+  function c(l,v,low){return '<span class="chip'+(low?' low':'')+'">'+l+' <b>'+Math.round(v)+'</b></span>';}
+  return '<div class="chips">'+c('재위',G.king.reign+'년')+c('나이',G.king.age)+c('계절',seasonName()).replace('<b>','<b>')+c('국고',r.g,r.g<15)+c('식량',r.f,r.f<20)+c('군사력',r.m)+c('민심',r.p,r.p<30)+c('안정도',r.s,r.s<35)+c('왕권',r.k)+c('영토',r.l)+c('명성',G.king.fame)+'</div>';
+}
+function bar(label,v,max){max=max||100;var w=clamp(v/max*100,0,100);return '<div class="stat"><div class="lab"><span>'+label+'</span><b>'+Math.round(v)+'</b></div><div class="bar"><i class="'+(w<25?'low':'')+'" style="width:'+w+'%"></i></div></div>';}
+
+function applyFx(fx,silent){
+  var out=[],mult=(G.mode==='survival')?1.4:1;
   Object.keys(fx).forEach(function(k){
-    var before=S[k]; S[k]=(k==='land')?Math.max(0,S[k]+fx[k]):clamp(S[k]+fx[k]);
-    var label=k==='land'?'영토':STATS.filter(function(a){return a[0]===k;})[0][1];
-    var d=S[k]-before; if(d!==0) out.push('<span class="delta '+(d>0?'up':'down')+'">'+label+' '+(d>0?'+':'')+d+'</span>');
+    var v=fx[k],d=0,lab;
+    if(k==='addNoble'){for(var i=0;i<v;i++)G.nobles.push(makePerson('귀족',25+rnd(30)));out.push('<span class="delta up">신하 +'+v+'</span>');return;}
+    if(k==='addGen'){for(var j=0;j<v;j++){var p=makePerson('장군',22+rnd(20));p.lead=Math.min(10,p.lead+v);G.gens.push(p);}out.push('<span class="delta up">장수 +1</span>');return;}
+    if(k==='ally'){var cand=KEYS.filter(function(x){return x!==G.k&&!G.rel[x].war;});if(cand.length){var t=pick(cand);G.rel[t].ally=true;G.rel[t].rel=Math.min(100,G.rel[t].rel+25);out.push('<span class="delta up">'+KD[t].name+' 동맹</span>');}return;}
+    if(k==='dip'){KEYS.forEach(function(x){if(x!==G.k)G.rel[x].rel=clamp(G.rel[x].rel+v,-100,100);});out.push('<span class="delta '+(v>0?'up':'down')+'">외교 관계 '+(v>0?'+':'')+v+'</span>');return;}
+    if(k==='pol'){return;}
+    if(v<0)v=Math.round(v*mult);
+    if(k==='fame'){d=v;G.king.fame=clamp(G.king.fame+v,0,100);}
+    else if(k==='hp'){d=v;G.king.hp=clamp(G.king.hp+v,0,100);}
+    else if(k==='t'){var keys=Object.keys(G.tech);var tk=pick(keys);G.tech[tk]=Math.min(10,G.tech[tk]+v);out.push('<span class="delta up">기술('+TECH.filter(function(x){return x[0]===tk;})[0][1]+') +'+v+'</span>');return;}
+    else{var b=G.r[k];G.r[k]=(k==='g'||k==='f')?Math.max(0,b+v):(k==='l'?Math.max(0,b+v):clamp(b+v,0,100));d=G.r[k]-b;}
+    lab=LBL[k]||k; if(d!==0)out.push('<span class="delta '+(d>0?'up':'down')+'">'+lab+' '+(d>0?'+':'')+d+'</span>');
   });
+  if(G.r.l>G.maxL)G.maxL=G.r.l;
   return out.join('');
 }
+function log(v,t){G.chronicle.push({v:v?1:0,f:v===2,t:'['+G.king.reign+'년] '+t});}
 
-/* 1. 시작 */
-function start(){
-  S=null; setStep(0);
-  var h='<div class="card"><h2>⚔ 게임 시작 · 국가 선택</h2><p>당신은 고대 한반도의 한 나라 <b>왕</b>이 됩니다. 즉위부터 죽음까지 나라를 이끌고, 선택에 따라 달라지는 이야기를 만들어 보세요.</p>'+
-  '<p class="note">이 게임에서 <span class="tag fact">역사적 사실</span>은 실제 있었던 일을 안내하고, 그에 대한 당신의 선택 결과는 모두 <span class="tag fict">가상 결과</span>입니다. 등장하는 왕과 신하는 이 게임을 위해 만든 가상 인물입니다.</p>'+
-  '<div class="grid g2 stack"><div>'+mapSvg()+'</div><div class="grid">';
-  Object.keys(KINGDOMS).forEach(function(k){
-    var K=KINGDOMS[k];
-    h+='<button class="kcard" style="--c:'+K.color+'" data-k="'+k+'"><b>'+K.name+'</b> · '+K.short+'<small>'+K.desc+'</small></button>';
+/* ================= 렌더 ================= */
+function show(h){STAGE.innerHTML=h;window.scrollTo(0,0);}
+function mapSvg(){
+  var s='<svg viewBox="0 0 300 350" role="img" aria-label="삼국과 가야를 단순화한 전략 개략 지도. 지역을 누르면 정보를 볼 수 있습니다"><rect width="300" height="350" fill="'+(G?seasonTint():"#1d2a3a")+'" rx="8"/>';
+  s+='<path d="M0 250 Q40 235 70 260 T150 250" stroke="#4a6a8a" fill="none" stroke-width="1" opacity=".5"/>';
+  s+='<path d="M120 20 L135 140 L110 230" stroke="#7a6a4a" fill="none" stroke-width="2" stroke-dasharray="4 3" opacity=".6"/>';
+  KEYS.forEach(function(k){
+    var mine=G&&G.k===k,war=G&&!mine&&G.rel[k].war,ally=G&&!mine&&G.rel[k].ally;
+    var base=KD[k].res.l,cur=mine?G.r.l:(G?G.rel[k].land:base),sc=1+clamp((cur-base)/260,-.3,.5);
+    s+='<g class="region" data-act="region" data-arg="'+k+'" tabindex="0"><polygon points="'+KD[k].poly+'" fill="'+KD[k].color+'" fill-opacity="'+(mine?.85:.4)+'" stroke="'+(mine?'#fff':war?'#ff5a3a':ally?'#8cf':'#0008')+'" stroke-width="'+(mine?3:2)+'" style="transform:scale('+sc.toFixed(3)+');transform-box:fill-box;transform-origin:center"/>';
+    s+='<text x="'+KD[k].pos[0]+'" y="'+KD[k].pos[1]+'" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" style="paint-order:stroke;stroke:#000;stroke-width:3px">'+KD[k].name+'</text>';
+    s+='<text x="'+KD[k].pos[0]+'" y="'+(KD[k].pos[1]+14)+'" text-anchor="middle" fill="#ffe9a8" font-size="9" style="paint-order:stroke;stroke:#000;stroke-width:2px">'+KD[k].cap+(war?' ⚔':ally?' 🤝':'')+'</text></g>';
   });
-  h+='</div></div></div>';
-  show(h);
-  STAGE.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){accession(b.getAttribute('data-k'));};});
+  if(G&&bld('port'))s+='<text x="40" y="320" fill="#8cf" font-size="10">⚓ 항구</text>';
+  if(G&&bld('wall'))s+='<text x="230" y="320" fill="#fc8" font-size="10">🏯 성곽 '+bld('wall')+'</text>';
+  return s+'<text x="150" y="344" text-anchor="middle" fill="#b9a98a" font-size="9">※ 실제 지도가 아닌 단순화한 개략도 · 지역을 눌러 보세요</text></svg>';
+}
+function seasonTint(){return ['#1f2e24','#1d2f3a','#35291a','#26303a'][G.season%4];}
+
+function view(){
+  if(UI.view==='start')return startView();
+  if(UI.view==='main')return mainView();
+  if(UI.view==='event')return eventView();
+  if(UI.view==='result')return resultView();
+  if(UI.view==='war')return warView();
+  if(UI.view==='warresult')return warResultView();
+  if(UI.view==='succession')return succView();
+  if(UI.view==='ending')return endView();
+}
+function render(){show(view());}
+
+/* ---- 시작 ---- */
+function startView(){
+  setStep(0);
+  var h='<div class="card"><h2>⚔ 게임 시작 · 모드와 국가 선택</h2><p>당신은 고대 한반도의 한 나라 <b>왕</b>이 됩니다. 한 해 한 해를 보내며 국가를 경영하고, 선택에 따라 정해지지 않은 새로운 역사를 만듭니다. 왕이 죽으면 후계자가 왕위를 잇습니다.</p>'+
+  '<h3>게임 모드</h3><div class="grid g3">'+
+  [['history','역사 모드','실제 역사 사건이 자주 등장합니다.'],['free','자유 역사 모드','역사 사건 없이 새로운 역사를 만듭니다.'],['survival','생존 모드','자원이 적고 위기가 더 크게 닥칩니다.']].map(function(m){return '<button class="'+(UI.mode===m[0]?'on':'')+'" data-act="mode" data-arg="'+m[0]+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>';}).join('')+'</div>'+
+  '<h3>국가 선택</h3><div class="layout"><div>'+mapSvg()+'</div><div class="grid">'+
+  KEYS.map(function(k){var K=KD[k];return '<button data-act="newgame" data-arg="'+k+'" style="border-color:'+K.color+'"><b style="color:'+K.color+';font-size:1.1rem">'+K.name+'</b><small>'+K.desc+'</small></button>';}).join('')+
+  (hasSave()?'<button data-act="load"><b>💾 저장된 게임 불러오기</b></button>':'')+'</div></div></div>'+implCard();
+  return h;
+}
+function implCard(){
+  return '<div class="card"><h2>구현 현황 (정직한 안내)</h2><p class="note"><span class="tag fact">구현</span>국가 선택·4개 국가 특징, 왕 8능력치·성격·질병·노화·사망, 왕비·왕자·교육·혼인·왕위 계승, 군사·경제·외교·정치·민심·기술·건설 메뉴, 이벤트 60개(돌발·역사·조건부·연속), 계절 표시, 역사/자유/생존 모드, 전쟁 전략 7종, 클릭 가능한 지도, 통치 기록과 왕조 연대기, 저장·불러오기.</p><p class="note"><span class="tag todo">간단 구현</span>다른 국가의 독립 행동(국력 변화·국가 간 전쟁·관계 변화만), 인물의 독립 행동(충성도·야망 변화와 일부 이벤트), 지형·날씨(전투 계산에 확률로 반영).</p><p class="note"><span class="tag todo">미구현</span>세부 군대 위치 표시, 지역별 클릭 정보의 개별 도시 단위, 음악, 정교한 애니메이션, 전쟁·이벤트 일러스트, 불가침 조약·비밀 협상, 수십 년 뒤 복수·은혜 연쇄(일부 연속 사건만).</p></div>';
 }
 
-/* 2. 즉위 */
-function accession(k){
-  var K=KINGDOMS[k];
-  S={k:k,eco:K.base.eco,mil:K.base.mil,dip:K.base.dip,pol:K.base.pol,pop:K.base.pop,land:K.land,
-     king:{war:Math.min(10,K.king.war+r(-1,1)),wis:Math.min(10,K.king.wis+r(-1,1)),vir:Math.min(10,K.king.vir+r(-1,1))},
-     age:r(20,26),reign:0,turn:0,used:[],log:[],heir:{name:'세자',lit:r(3,7),war:r(3,7),vir:r(3,7)},deathAge:r(52,66),warWins:0,warLosses:0};
-  S.maxTurns=Math.ceil((S.deathAge-S.age)/4);
-  setStep(1);
-  var h='<div class="card"><h2>👑 왕 즉위</h2><div class="portrait">'+portrait(K.color,'새 왕',true)+
-  '<div><p>선왕이 세상을 떠나고, 당신이 <b>'+K.name+'</b>의 새로운 왕으로 즉위합니다.</p>'+
-  '<p>나이 <b>'+S.age+'세</b> · 앞으로 약 <b>'+S.maxTurns+'번</b>의 해를 다스리게 됩니다.</p></div></div></div>'+
-  '<div class="card"><h2>왕의 능력치</h2><div class="grid g4">'+
-  [['무예',S.king.war],['지략',S.king.wis],['덕망',S.king.vir]].map(function(a){return '<div class="stat"><div class="lab"><span>'+a[0]+'</span><b>'+a[1]+' / 10</b></div><div class="bar"><i style="width:'+a[1]*10+'%"></i></div></div>';}).join('')+
-  '</div><p class="note">무예는 전쟁, 지략은 외교·정치, 덕망은 민심에 보너스를 줍니다.</p></div>'+
-  '<div class="card"><h2>나라의 처음 상태</h2>'+statBars()+'</div>'+
-  '<button class="big" id="go">통치를 시작한다</button>';
-  show(h); document.getElementById('go').onclick=manage;
+/* ---- 메인 ---- */
+var TABS=[['kingdom','국가'],['military','군사'],['economy','경제'],['diplomacy','외교'],['politics','정치'],['royal','왕실'],['people','인물'],['tech','기술·건설']];
+function mainView(){
+  setStep(2);
+  var h='<div class="card"><h2>🏯 '+KD[G.k].name+' · 제'+G.king.num+'대 '+esc(G.king.name)+'왕</h2>'+chips()+'<p class="note">정사 기회 <b style="color:var(--gold2)">'+G.ap+'</b>회 남음 · 한 해는 사계절로 나뉘며, 한 해를 넘길 때 사건이 일어납니다. '+esc(UI.msg||'')+'</p></div>'+
+  '<div class="layout"><div class="card">'+mapSvg()+'<div id="regionInfo">'+regionInfo(UI.region||G.k)+'</div></div><div><div class="tabs">'+
+  TABS.map(function(t){return '<button class="'+(UI.tab===t[0]?'on':'')+'" data-act="tab" data-arg="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div><div class="card">'+tabBody()+'</div>'+
+  '<button class="big" data-act="endyear">▶ 한 해를 넘긴다 ('+seasonName()+' → 다음 해)</button>'+
+  '<div class="grid g2" style="margin-top:8px"><button data-act="save" style="text-align:center">💾 저장</button><button data-act="restart" style="text-align:center">🔄 처음으로</button></div></div></div>';
+  UI.msg='';
+  return h;
+}
+function regionInfo(k){
+  var h='<h3>'+KD[k].name+' 정보</h3>';
+  if(k===G.k){
+    var pop=Math.round(G.r.l*120+G.r.p*30),prov=Math.ceil(G.r.l/25);
+    h+='<table><tr><th>인구</th><td>약 '+pop+'천 명</td></tr><tr><th>경제</th><td>국고 '+Math.round(G.r.g)+' · 시장 '+bld('market')+'</td></tr><tr><th>식량</th><td>'+Math.round(G.r.f)+' · 농경지 '+bld('farm')+'</td></tr><tr><th>충성도</th><td>'+Math.round((G.r.p+G.r.s)/2)+'</td></tr><tr><th>방어력</th><td>'+Math.round(G.r.m*.5+bld('wall')*8+G.tech.arch*2)+'</td></tr><tr><th>주둔 병력</th><td>'+Math.round(G.r.m*30)+'명</td></tr><tr><th>지방(총독)</th><td>'+prov+'개 지방 / 총독 '+G.govs.length+'명</td></tr></table>';
+  }else{
+    var o=G.rel[k];
+    h+='<table><tr><th>국력</th><td>'+Math.round(o.pow)+'</td></tr><tr><th>영토</th><td>'+Math.round(o.land)+'</td></tr><tr><th>관계</th><td>'+o.rel+'</td></tr><tr><th>상태</th><td>'+(o.war?'⚔ 전쟁 중':o.ally?'🤝 동맹':'평화')+(o.marry?' · 혼인 동맹':'')+(o.trade?' · 무역 협정':'')+'</td></tr></table>';
+  }
+  return h;
+}
+function ap(n){n=n||1;if(G.ap<n){UI.msg='정사 기회가 부족합니다. 한 해를 넘기세요.';return false;}G.ap-=n;return true;}
+function tabBody(){
+  var t=UI.tab,r=G.r,h='';
+  if(t==='kingdom'){
+    h+='<h3>👑 왕 '+esc(G.king.name)+' ('+G.king.pers+', '+G.king.age+'세)</h3><div class="speech">'+portrait(G.king.name,KD[G.k].color,true,70)+'<div style="flex:1">'+
+    [['wis','지혜'],['lead','통솔'],['pol','정치력'],['dip','외교력'],['cha','매력'],['amb','야망']].map(function(a){return bar(a[1],G.king[a[0]]*10);}).join('')+bar('건강',G.king.hp)+bar('명성',G.king.fame)+'</div></div>'+
+    '<div class="grid g2">'+bar('국가 군사력',powerOf(),150)+bar('기술 합계',totalTech(),50)+'</div>';
+  }else if(t==='military'){
+    h+='<h3>⚔ 군사</h3><p>군사력 <b>'+Math.round(r.m)+'</b> · 장수 '+G.gens.length+'명 · 전쟁 피로도 '+Math.round(G.fatigue)+'</p><div class="grid g2">'+
+    '<button data-act="recruit"><b>병력 모집</b><small>국고 -20, 군사력 +8, 민심 -3</small></button>'+
+    '<button data-act="train"><b>군사 훈련</b><small>군사력 +4, 식량 -8</small></button>'+
+    '<button data-act="war"><b>⚔ 전쟁 시작</b><small>정사 2회 소모 · 대상과 전략 선택</small></button></div>'+
+    '<h3>사령관(장군)</h3>'+G.gens.map(function(p,i){return '<div class="person">'+portrait(p.name,'#7a3a2a',false,36)+'<div style="flex:1"><b>'+esc(p.name)+'</b> 통솔 '+p.lead+' · 지략 '+p.wis+' · 충성 '+Math.round(p.loy)+' · 야망 '+Math.round(p.amb)+'</div><button data-act="cmd" data-arg="'+i+'" class="'+(G.cmd===i?'on':'')+'">'+(G.cmd===i?'사령관':'임명')+'</button></div>';}).join('');
+  }else if(t==='economy'){
+    h+='<h3>💰 경제</h3><p>국고 <b>'+Math.round(r.g)+'</b> · 식량 <b>'+Math.round(r.f)+'</b></p><div class="grid g2">'+
+    '<button data-act="econ" data-arg="farm"><b>농업 장려</b><small>식량 +25, 국고 -8</small></button>'+
+    '<button data-act="econ" data-arg="tax"><b>세금 징수</b><small>국고 +25, 민심 -6</small></button>'+
+    '<button data-act="econ" data-arg="relief"><b>백성 구휼</b><small>식량 -20, 민심 +9</small></button>'+
+    '<button data-act="econ" data-arg="trade"><b>무역 장려</b><small>국고 +15 (시장·항구가 있으면 더)</small></button></div>';
+  }else if(t==='diplomacy'){
+    h+='<h3>🕊 외교</h3><p class="note">다른 나라도 스스로 힘을 키우고 서로 다툽니다.</p>'+KEYS.filter(function(k){return k!==G.k;}).map(function(k){var o=G.rel[k];
+      return '<div class="card" style="margin:6px 0;border-color:'+KD[k].color+'"><b style="color:'+KD[k].color+'">'+KD[k].name+'</b> 국력 '+Math.round(o.pow)+' · 관계 '+o.rel+' · '+(o.war?'⚔ 전쟁':o.ally?'🤝 동맹':'평화')+(o.marry?' · 혼인':'')+(o.trade?' · 무역':'')+
+      '<div class="grid g3" style="margin-top:6px"><button data-act="dip" data-arg="gift|'+k+'">선물<small>국고 -15, 관계 +10</small></button>'+
+      '<button data-act="dip" data-arg="ally|'+k+'" '+(o.ally||o.war?'disabled':'')+'>동맹 제안</button>'+
+      '<button data-act="dip" data-arg="marry|'+k+'" '+(o.marry||!G.family.kids.length?'disabled':'')+'>혼인 동맹</button>'+
+      '<button data-act="dip" data-arg="trade|'+k+'" '+(o.trade||o.war?'disabled':'')+'>무역 협정</button>'+
+      '<button data-act="dip" data-arg="declare|'+k+'" '+(o.war?'disabled':'')+'>전쟁 선포</button>'+
+      '<button data-act="dip" data-arg="peace|'+k+'" '+(!o.war?'disabled':'')+'>평화 협상</button></div></div>';}).join('');
+  }else if(t==='politics'){
+    h+='<h3>🏛 정치</h3><p>왕권 '+Math.round(r.k)+' · 안정도 '+Math.round(r.s)+' · 지방 '+govNeed()+'곳에 총독 필요(현재 '+G.govs.length+'명)</p><div class="grid g2">'+
+    '<button data-act="pol" data-arg="reform"><b>관제 개혁</b><small>왕권 +7, 안정도 -3, 국고 -10</small></button>'+
+    '<button data-act="pol" data-arg="reward"><b>귀족에게 하사</b><small>안정도 +6, 국고 -15</small></button>'+
+    '<button data-act="pol" data-arg="purge"><b>반대파 숙청</b><small>왕권 +8, 안정도 -6, 민심 -3</small></button></div><h3>신하와 귀족</h3>'+
+    G.nobles.map(function(p,i){var gov=G.govs.indexOf(i)>=0;return '<div class="person">'+portrait(p.name,'#2d4a6b',false,36)+'<div style="flex:1"><b>'+esc(p.name)+'</b> 지략 '+p.wis+' · 충성 '+Math.round(p.loy)+' · 야망 '+Math.round(p.amb)+'</div><button data-act="gov" data-arg="'+i+'" class="'+(gov?'on':'')+'">'+(gov?'총독':'총독 임명')+'</button></div>';}).join('');
+  }else if(t==='royal'){
+    var q=G.family.queen;
+    h+='<h3>👸 왕실</h3><div class="person">'+(q?portrait(q.name,'#7a3a6a',false,40)+'<div style="flex:1"><b>왕비 '+esc(q.name)+'</b> ('+q.age+'세, '+q.house+' 가문)</div>':'<div style="flex:1">왕비가 없습니다.</div><button data-act="royal" data-arg="marry">혼인한다</button>')+'</div>'+
+    (q?'<div class="grid g2"><button data-act="royal" data-arg="child" '+(G.family.kids.length>=6?'disabled':'')+'><b>왕자·공주를 바란다</b><small>정사 1회 · 출산 확률</small></button></div>':'')+
+    '<h3>자녀 / 후계자</h3>'+(G.family.kids.length?G.family.kids.map(function(c,i){return '<div class="person">'+portrait(c.name,'#5a4a2a',false,36)+'<div style="flex:1"><b>'+esc(c.name)+'</b> ('+(c.sex==='m'?'왕자':'공주')+', '+c.age+'세) 학문 '+c.lit+' · 무예 '+c.war+' · 덕 '+c.vir+(G.family.heir===i?' · <b style="color:var(--gold2)">후계자</b>':'')+'</div>'+
+      '<button data-act="heir" data-arg="'+i+'" '+(c.age<4?'':'')+'>후계자로</button><button data-act="edu" data-arg="'+i+'|lit">학문</button><button data-act="edu" data-arg="'+i+'|war">무예</button><button data-act="edu" data-arg="'+i+'|vir">덕</button></div>';}).join(''):'<p class="note">아직 자녀가 없습니다.</p>')+
+    '<h3>왕조 기록</h3><p class="note">'+(G.dynasty.length?G.dynasty.map(function(d){return '제'+d.num+'대 '+esc(d.name)+'('+d.title+')';}).join(' → '):'아직 이전 왕이 없습니다.')+'</p>';
+  }else if(t==='people'){
+    h+='<h3>👥 인물</h3><p class="note">인물은 해마다 충성도와 야망이 변합니다. 충성이 낮고 야망이 높은 인물은 배신할 수 있습니다.</p>'+
+    G.nobles.concat(G.gens).map(function(p){return '<div class="person">'+portrait(p.name,p.role==='장군'?'#7a3a2a':'#2d4a6b',false,36)+'<div style="flex:1"><b>'+esc(p.name)+'</b> ('+p.role+') 충성 '+Math.round(p.loy)+' · 야망 '+Math.round(p.amb)+(p.loy<30&&p.amb>60?' <span class="tag fict">위험</span>':'')+'</div></div>';}).join('');
+  }else if(t==='tech'){
+    h+='<h3>🔬 기술 (연구: 국고 -25)</h3><div class="grid g3">'+TECH.map(function(a){return '<button data-act="research" data-arg="'+a[0]+'"><b>'+a[1]+' Lv.'+G.tech[a[0]]+'</b><small>'+a[2]+'</small></button>';}).join('')+'</div>'+
+    '<h3>🏗 건설</h3><div class="grid g3">'+BUILD.map(function(b){return '<button data-act="build" data-arg="'+b[0]+'"><b>'+b[1]+' ×'+bld(b[0])+'</b><small>국고 -'+b[2]+' · '+b[3]+'</small></button>';}).join('')+'</div>';
+  }
+  return h;
 }
 
-/* 3. 국가 경영 */
-function manage(){
-  setStep(2); S.turn++; S.reign+=4; S.age+=4;
-  var acts=[['eco','경제','농사와 교역을 장려한다'],['mil','군사','군대를 훈련하고 성을 쌓는다'],['dip','외교','이웃 나라에 사절을 보낸다'],['pol','정치','관리를 정비하고 법을 세운다'],['pop','민심','백성을 위로하고 곡식을 푼다']];
-  var h='<div class="card"><h2>🏯 국가 경영</h2>'+topbar()+'<div class="grid g2 stack"><div>'+statBars()+'</div><div>'+mapSvg()+'</div></div></div>'+
-  '<div class="card"><h2>이번 시기에 힘쓸 일 1가지</h2><div class="grid g5">'+
-  acts.map(function(a){return '<button data-a="'+a[0]+'"><b>'+a[1]+'</b><small>'+a[2]+'</small></button>';}).join('')+
-  '</div><p class="note">또는 전쟁으로 영토를 넓힐 수도 있습니다(군사가 약하면 위험).</p><button data-a="war" style="margin-top:6px;width:100%"><b>⚔ 전쟁 및 영토 확장</b><small>이웃 나라를 공격합니다</small></button></div>';
-  show(h);
-  STAGE.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){
-    var a=b.getAttribute('data-a'); if(a==='war'){warScreen();return;}
-    var bonus=(a==='eco'||a==='pop')?(a==='pop'?Math.floor(S.king.vir/3):0):(a==='mil'?Math.floor(S.king.war/4):Math.floor(S.king.wis/3));
-    var fx={}; fx[a]=7+bonus; var other={eco:{pop:-1},mil:{eco:-2},dip:{eco:-1},pol:{pop:-1},pop:{eco:-2}}[a]; for(var k in other) fx[k]=(fx[k]||0)+other[k];
-    var d=applyFx(fx); S.lastAction='<p>국가 경영 결과: '+d+'</p>';
-    event();
-  };});
-}
-
-/* 6. 전쟁 */
-function warScreen(){
-  setStep(5);
-  var targets=Object.keys(KINGDOMS).filter(function(k){return k!==S.k;});
-  var h='<div class="card"><h2>⚔ 전쟁 및 영토 확장</h2>'+topbar()+'<p>누구를 공격하시겠습니까? 상대의 힘은 알 수 없지만, 군사와 왕의 무예가 높을수록 유리합니다. 결과는 모두 <span class="tag fict">가상 결과</span>입니다.</p><div class="grid g4">'+
-  targets.map(function(k){return '<button data-t="'+k+'" style="border-color:'+KINGDOMS[k].color+'"><b>'+KINGDOMS[k].name+'</b><small>'+KINGDOMS[k].short+'</small></button>';}).join('')+
-  '</div><button id="back" style="margin-top:10px;width:100%;text-align:center">그만두고 돌아간다</button></div>';
-  show(h);
-  document.getElementById('back').onclick=function(){S.turn--;S.reign-=4;S.age-=4;manage();};
-  STAGE.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){
-    var t=b.getAttribute('data-t'), me=S.mil+S.king.war*3+r(0,25), foe=40+r(0,40)+(t==='goguryeo'?15:0)-(t==='gaya'?10:0);
-    var win=me>foe, fx, txt;
-    if(win){fx={land:r(5,9),mil:-5,eco:-3,pop:2,dip:-3};S.warWins++;txt='<b>승리!</b> '+KINGDOMS[t].name+'의 변경 성들을 빼앗아 영토를 넓혔습니다.';S.log.push({v:1,t:'[가상] '+KINGDOMS[t].name+'를 공격해 승리했다.'});}
-    else{fx={mil:-10,pop:-6,eco:-5,land:-2};S.warLosses++;txt='<b>패배…</b> 병사를 많이 잃고 물러났습니다.';S.log.push({v:1,t:'[가상] '+KINGDOMS[t].name+'를 공격했으나 패했다.'});}
-    var d=applyFx(fx);
-    setStep(5);
-    show('<div class="card"><h2>⚔ 전쟁 결과</h2><div class="fict-box"><span class="tag fict">가상 결과</span>'+txt+'<br>'+d+'</div>'+mapSvg()+'<button class="big" id="nx" style="margin-top:10px">다음으로</button></div>');
-    document.getElementById('nx').onclick=royal;
-  };});
-}
-
-/* 4~5. 사건 */
-function event(){
+/* ---- 이벤트 ---- */
+function eventView(){
   setStep(3);
-  var pool=HIST[S.k].filter(function(e){return S.used.indexOf(e.t)<0;});
-  var useHist=pool.length&&(Math.random()<0.55||S.turn===2);
-  var e;
-  if(useHist){e=pool[r(0,pool.length-1)]; S.used.push(e.t); e={hist:true,e:e};}
-  else{e={hist:false,e:RAND[r(0,RAND.length-1)]};}
-  var ev=e.e;
-  var h='<div class="card"><h2>📜 '+(e.hist?'역사적 사건':'돌발 이벤트')+' · '+ev.t+'</h2>'+topbar()+
-  (S.lastAction||'')+
-  (e.hist?'<div class="fact-box"><span class="tag fact">역사적 사실</span><b>'+ev.when+'</b><br>'+ev.fact+'</div>':'<div class="fict-box"><span class="tag fict">가상 사건</span>이 사건은 게임을 위해 만든 가상의 이야기입니다.</div>')+
-  '<p><b>'+ev.q+'</b></p><div class="grid">'+
-  ev.c.map(function(c,i){return '<button data-i="'+i+'">'+c.t+'</button>';}).join('')+'</div></div>';
-  show(h);
-  STAGE.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){
-    var c=ev.c[+b.getAttribute('data-i')]; var d=applyFx(c.fx);
-    S.log.push({v:!e.hist?1:0,f:e.hist,t:(e.hist?'[역사 사건] ':'[가상 이벤트] ')+ev.t+' → '+c.t});
-    result(e.hist,ev,c,d);
-  };});
+  var e=UI.ev,typ={R:'돌발 이벤트',H:'역사적 이벤트',C:'조건부 이벤트',S:'연속 이벤트'}[e.type];
+  var h='<div class="card"><h2>📜 '+typ+' · '+e.title+'</h2>'+chips()+
+  (e.type==='H'&&e.fact?'<div class="fact-box"><span class="tag fact">역사적 사실</span>'+e.fact+'</div>':'<div class="fict-box"><span class="tag fict">가상 사건</span>이 사건은 게임을 위해 만든 가상의 이야기입니다.</div>')+
+  '<div class="speech">'+portrait(e.sp,'',false,64)+'<div class="say"><b>'+esc(e.sp)+'</b><br>'+e.text+'</div></div><div class="grid">'+
+  e.ch.map(function(c,i){return '<button data-act="choice" data-arg="'+i+'">'+c[0]+'</button>';}).join('')+'</div></div>';
+  return h;
 }
-function result(hist,ev,c,d){
-  setStep(4);
-  show('<div class="card"><h2>✅ 선택에 따른 결과</h2>'+topbar()+
-   '<p>당신의 선택: <b>'+c.t+'</b></p>'+
-   (hist?'<div class="fact-box"><span class="tag fact">실제 역사</span>'+ev.fact+'</div>':'')+
-   '<div class="fict-box"><span class="tag fict">가상 결과</span>'+c.res.replace(/^\(가상\)\s*/,'')+'<br>'+d+'</div>'+
-   '<p class="note">'+(hist?'실제 역사와 달라질 수 있는 것이 이 게임의 재미입니다. 위 결과는 당신의 선택으로 만들어진 가상의 이야기입니다.':'')+'</p>'+
-   '<button class="big" id="nx">다음으로</button></div>');
-  document.getElementById('nx').onclick=function(){ if(S.turn%2===0) royal(); else turnEnd(); };
+function resultView(){
+  setStep(4);var R=UI.res;
+  return '<div class="card"><h2>✅ 선택에 따른 결과</h2>'+chips()+'<p>당신의 선택: <b>'+R.choice+'</b></p>'+(R.fact?'<div class="fact-box"><span class="tag fact">실제 역사</span>'+R.fact+'</div>':'')+
+  '<div class="fict-box"><span class="tag fict">가상 결과</span>'+R.res+'<br>'+R.d+'</div>'+(R.follow?'<p class="note">⏳ 이 선택은 몇 해 뒤 후속 사건으로 이어질 수 있습니다.</p>':'')+
+  (R.fact?'<p class="note">실제 역사와 달라질 수 있는 것이 이 게임의 재미입니다. 위 결과는 당신의 선택으로 만들어진 가상의 이야기입니다.</p>':'')+
+  '<button class="big" data-act="afterEvent">다음으로</button></div>';
 }
 
-/* 7. 왕실 */
-function royal(){
-  setStep(6);
-  var h='<div class="card"><h2>🏛 왕실과 후계자 관리</h2>'+topbar()+'<div class="portrait">'+portrait(KINGDOMS[S.k].color,'후계자',false)+
-  '<div><p>세자의 재능: 학문 <b>'+S.heir.lit+'</b> · 무예 <b>'+S.heir.war+'</b> · 덕 <b>'+S.heir.vir+'</b></p><p class="note">후계자를 잘 키우면 다음 왕의 평가가 좋아지고 왕실이 안정됩니다.</p></div></div>'+
-  '<div class="grid g4" style="margin-top:8px"><button data-r="lit">학문을 가르친다<small>정치 +2 / 학문 +1</small></button><button data-r="war">무예를 가르친다<small>군사 +2 / 무예 +1</small></button><button data-r="vir">덕을 가르친다<small>민심 +2 / 덕 +1</small></button><button data-r="marry">유력 가문과 혼인한다<small>정치 +4, 외교 +2</small></button></div></div>';
-  show(h);
-  STAGE.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){
-    var a=b.getAttribute('data-r'), d, msg;
-    if(a==='lit'){S.heir.lit++;d=applyFx({pol:2});msg='세자가 학문에 힘썼습니다.';}
-    else if(a==='war'){S.heir.war++;d=applyFx({mil:2});msg='세자가 무예를 닦았습니다.';}
-    else if(a==='vir'){S.heir.vir++;d=applyFx({pop:2});msg='세자가 백성을 살피는 법을 배웠습니다.';}
-    else{d=applyFx({pol:4,dip:2,pop:-1});msg='혼인으로 왕실의 기반이 넓어졌습니다.';}
-    S.log.push({v:1,t:'[가상] 왕실: '+msg});
-    show('<div class="card"><h2>왕실 결과</h2><div class="fict-box"><span class="tag fict">가상 결과</span>'+msg+'<br>'+d+'</div><button class="big" id="nx" style="margin-top:10px">다음으로</button></div>');
-    document.getElementById('nx').onclick=turnEnd;
-  };});
+/* ---- 전쟁 ---- */
+function warView(){
+  setStep(5);var W=UI.war,h='<div class="card"><h2>⚔ 전쟁 및 영토 확장</h2>'+chips();
+  if(W.stage==='target'){
+    h+='<p>누구를 공격하시겠습니까? 상대의 힘은 대략만 알 수 있습니다. 결과는 모두 <span class="tag fict">가상 결과</span>입니다.</p><div class="grid g3">'+KEYS.filter(function(k){return k!==G.k;}).map(function(k){var o=G.rel[k];return '<button data-act="wartarget" data-arg="'+k+'" style="border-color:'+KD[k].color+'"><b>'+KD[k].name+'</b><small>국력 약 '+Math.round(o.pow/10)*10+(o.ally?' · 동맹(깨짐)':'')+'</small></button>';}).join('')+'</div><button data-act="warcancel" style="margin-top:8px">그만두고 돌아간다</button>';
+  }else{
+    h+='<p>대상: <b>'+KD[W.t].name+'</b> · 계절 <b>'+seasonName()+'</b> · 사령관 <b>'+(G.gens[G.cmd]?esc(G.gens[G.cmd].name):'없음')+'</b></p><p>전략을 선택하세요.</p><div class="grid g2">'+STRATS.map(function(s){return '<button data-act="warstrat" data-arg="'+s[0]+'"><b>'+s[1]+'</b><small>'+s[2]+'</small></button>';}).join('')+'</div><button data-act="warcancel" style="margin-top:8px">그만두고 돌아간다</button>';
+  }
+  return h+'</div>';
+}
+function warResultView(){
+  setStep(5);var R=UI.wres;
+  return '<div class="card"><h2>⚔ 전쟁 결과</h2><div class="fict-box"><span class="tag fict">가상 결과</span>'+R.txt+'<br>'+R.d+'</div>'+
+  (R.post?'<h3>전쟁 이후 처리</h3><div class="grid g3">'+R.post.map(function(p,i){return '<button data-act="warpost" data-arg="'+i+'"><b>'+p[0]+'</b><small>'+p[1]+'</small></button>';}).join('')+'</div>':'<button class="big" data-act="afterWar">돌아간다</button>')+'</div>';
 }
 
-function turnEnd(){
-  S.lastAction='';
-  var lost=null;
-  if(S.pop<=0) lost='민심이 바닥나 백성이 반란을 일으켰습니다.';
-  else if(S.pol<=0) lost='귀족들이 정변을 일으켜 왕이 쫓겨났습니다.';
-  else if(S.mil<=0&&S.eco<=0) lost='나라의 힘이 모두 무너졌습니다.';
-  if(lost||S.age>=S.deathAge) ending(lost); else manage();
+/* ---- 후계 / 종료 ---- */
+function succView(){
+  setStep(6);var S=UI.succ;
+  return '<div class="card"><h2>⚰ 왕의 서거와 왕위 계승</h2><div class="speech">'+portrait(G.king.name,KD[G.k].color,true,70)+'<div class="say"><b>'+esc(S.oldName)+'왕</b>이 '+S.cause+'<br>재위 '+S.reign+'년, 별칭 <b style="color:var(--gold2)">'+S.title+'</b></div></div>'+
+  '<div class="fict-box"><span class="tag fict">가상 결과</span>'+S.text+'<br>'+(S.d||'')+'</div><p>이제 제'+G.king.num+'대 <b>'+esc(G.king.name)+'</b>('+G.king.pers+', '+G.king.age+'세)이(가) 왕위를 이어받습니다.</p><button class="big" data-act="succnext">새 왕으로 통치를 계속한다</button></div>';
+}
+function titleFor(){
+  var landGain=G.r.l-G.landStart,t='평범한 군주';
+  if(G.cause==='assassin'||G.cause==='poison')return '비운의 왕';
+  if(G.r.p<25&&G.r.k>65)return '폭군';
+  if(G.wins>=3&&landGain>8)return '정복왕';
+  if(G.r.m>70&&G.wins>=2&&G.r.p<50)return '철혈군주';
+  if(totalTech()>=18&&G.r.k>60)return '개혁군주';
+  if(G.r.p>70&&G.king.fame>55)return '성군';
+  return t;
+}
+function endView(){
+  setStep(7);var E=UI.end;
+  return '<div class="card"><h2>⚰ 왕조의 끝 · 통치 기록 평가</h2><p><b>'+KD[G.k].name+'</b> — '+E.text+'</p><p>최종 평가: <b style="color:var(--gold2);font-size:1.3rem">'+E.title+'</b></p></div>'+
+  '<div class="card"><h2>왕조 연대기</h2>'+G.dynasty.map(function(d){return '<div class="person">'+portrait(d.name,KD[G.k].color,true,40)+'<div>제'+d.num+'대 <b>'+esc(d.name)+'</b> · 재위 '+d.reign+'년 · '+d.age+'세 · <b>'+d.title+'</b> · 전적 '+d.wins+'승 '+d.losses+'패 · 영토 '+d.land+'</div></div>';}).join('')+'</div>'+
+  '<div class="card"><h2>영토 변화</h2><p>시작 영토 '+G.landStart+' → 최종 영토 '+G.r.l+' (최대 '+G.maxL+')</p>'+mapSvg()+'</div>'+
+  '<div class="card"><h2>주요 사건 기록</h2><p class="note"><span class="tag fact">역사 사건</span>은 실제 역사를 바탕으로 한 사건이며, 그 뒤의 선택·결과와 가상 이벤트는 이 게임에서 만들어진 이야기입니다.</p><ul class="log">'+
+  G.chronicle.map(function(l){return '<li class="'+(l.f?'f':'v')+'">'+esc(l.t)+'</li>';}).join('')+'</ul></div><button class="big" data-act="restart">새로운 역사를 시작한다</button>';
 }
 
-/* 8. 평가 */
-function ending(lost){
-  setStep(7);
-  var score=Math.round((S.eco+S.mil+S.dip+S.pol+S.pop)/5+S.land*0.6+S.warWins*3-S.warLosses*2+S.heir.lit+S.heir.war+S.heir.vir);
-  var title=score>=130?'대왕':score>=105?'성군':score>=80?'평범한 군주':score>=55?'위태로운 군주':'실패한 왕';
-  var cause=lost||('재위 '+S.reign+'년, '+S.age+'세에 세상을 떠났습니다.');
-  var k=KINGDOMS[S.k];
-  var h='<div class="card"><h2>⚰ 왕의 사망 및 통치 기록 평가</h2><div class="portrait">'+portrait(k.color,'왕',true)+'<div><p><b>'+k.name+'</b>의 왕은 '+cause+'</p><p>최종 평가: <b style="color:var(--gold2);font-size:1.4rem">'+title+'</b> (점수 '+score+')</p></div></div></div>'+
-  '<div class="card"><h2>최종 국력</h2><div class="grid g2 stack"><div>'+statBars()+'<p>영토 <b>'+S.land+'</b> · 전쟁 <b>'+S.warWins+'승 '+S.warLosses+'패</b></p></div><div>'+mapSvg()+'</div></div></div>'+
-  '<div class="card"><h2>통치 기록</h2><p class="note"><span class="tag fact">역사 사건</span>은 실제 역사를 바탕으로 한 사건이고, 그 뒤의 선택·결과와 <span class="tag fict">가상 이벤트</span>는 이 게임에서 만들어진 이야기입니다.</p><ul class="log">'+
-  (S.log.length?S.log.map(function(l){return '<li class="'+(l.f?'f':'v')+'">'+l.t+'</li>';}).join(''):'<li>기록이 없습니다.</li>')+
-  '</ul></div><button class="big" id="again">다시 시작하기</button>';
-  show(h); document.getElementById('again').onclick=start;
+/* ================= 로직 ================= */
+function chooseEvent(){
+  var due=null;
+  for(var i=0;i<G.pending.length;i++)if(G.pending[i].at<=G.king.reign){due=G.pending.splice(i,1)[0];break;}
+  if(due){var d=EV.filter(function(e){return e.id===due.id;})[0];if(d)return d;}
+  var conds=EV.filter(function(e){return e.type==='C'&&!(G.used[e.id]>G.king.reign-6)&&e.cond(G)&&(!e.danger||chance(.5));});
+  if(conds.length&&chance(.65))return pick(conds);
+  var hp=G.mode==='history'?.4:G.mode==='survival'?.2:0;
+  if(chance(hp)){
+    var hs=EV.filter(function(e){return e.type==='H'&&!G.used[e.id]&&(!e.k||e.k.indexOf(G.k)>=0);});
+    if(hs.length)return pick(hs);
+  }
+  if(chance(.25)){var ss=EV.filter(function(e){return e.type==='S'&&!e.hidden&&!G.used[e.id]&&(!e.cond||e.cond(G));});if(ss.length)return pick(ss);}
+  var rs=EV.filter(function(e){return e.type==='R'&&!(G.used[e.id]>G.king.reign-6)&&(!e.cond||e.cond(G));});
+  return rs.length?pick(rs):EV[0];
+}
+function startEvent(){
+  var e=chooseEvent();UI.ev=e;G.used[e.id]=G.king.reign||1;UI.view='event';render();
+}
+function doChoice(i){
+  var e=UI.ev,c=e.ch[i];if(!c)return;
+  var d=applyFx(c[1]);
+  var follow=c[3];if(follow){G.pending.push({id:follow.next,at:G.king.reign+follow.in});}
+  log(e.type!=='H'?1:2,(e.type==='H'?'[역사 사건] ':'[가상 이벤트] ')+e.title+' → '+c[0]);
+  if(e.type==='C'&&e.danger&&G.king.hp<=30&&chance(.35)){G.cause=(e.id==='c10')?'assassin':'poison';}
+  UI.res={choice:c[0],res:String(c[2]).replace(/^\(가상\)\s*/,''),d:d,fact:e.type==='H'?e.fact:'',follow:!!follow};
+  UI.view='result';render();
+}
+function yearEnd(){
+  var r=G.r,k=G.king,notes=[];
+  /* 수입·지출 */
+  var inc=8+bld('market')*5+bld('forge')*2+(G.trade&&0)+Math.round(r.l*0.12)+G.tech.iron;
+  KEYS.forEach(function(x){if(x!==G.k&&G.rel[x].trade)inc+=4;});
+  inc+=bld('port')*4;
+  r.g=Math.max(0,r.g+inc-Math.round(r.m*0.12));
+  var food=10+bld('farm')*6+G.tech.agri*3+Math.round(r.l*0.2)-(6+Math.round(r.l*0.12)+Math.round(r.m*0.05));
+  if(!bld('store'))food-=3;
+  r.f=Math.max(0,r.f+food);
+  if(r.f<=0){r.p=clamp(r.p-8,0,100);notes.push('식량이 바닥나 백성이 굶주렸습니다. (민심 -8)');}
+  if(r.g<=0){r.s=clamp(r.s-5,0,100);notes.push('국고가 비어 나라 살림이 흔들렸습니다. (안정도 -5)');}
+  r.p=clamp(r.p+Math.round(bld('palace')?1:0)+(k.cha>=8?1:0)-(G.fatigue>30?2:0),0,100);
+  r.s=clamp(r.s+bld('road')+(k.pol>=7?1:0)-(G.govs.length<govNeed()?2:0),0,100);
+  if(G.govs.length<govNeed())notes.push('총독이 부족해 지방 통제가 약합니다. (안정도 -2)');
+  r.m=clamp(r.m+(bld('barracks')?1:0)+(bld('forge')?1:0)-1,0,100);
+  r.k=clamp(r.k+(bld('palace')?1:0)-(r.s<40?2:0),0,100);
+  G.fatigue=Math.max(0,G.fatigue-6);
+  /* 나이·건강 */
+  k.age++;k.reign++;G.season=(G.season+1)%4;
+  k.hp=clamp(k.hp-(k.age>45?(1+rnd(4)):0)-(chance(.1)?rnd(5):0)+(G.tech.med>=3&&chance(.3)?1:0),0,100);
+  if(G.family.queen)G.family.queen.age++;
+  G.family.kids.forEach(function(c){c.age++;});
+  G.nobles.concat(G.gens).forEach(function(p){
+    p.age++;p.loy=clamp(p.loy+(r.k>60?2:-2)+(r.p>60?1:-1)+rnd(5)-2,0,100);p.amb=clamp(p.amb+rnd(7)-3,0,100);
+    if(p.loy<20&&p.amb>75&&chance(.25)){r.s=clamp(r.s-6,0,100);r.k=clamp(r.k-4,0,100);notes.push(p.name+'이(가) 음모를 꾸며 조정이 흔들렸습니다. (안정도 -6, 왕권 -4)');p.loy=40;}
+  });
+  /* 출산 */
+  if(G.family.queen&&G.family.queen.age<40&&G.family.kids.length<6&&chance(.12)){
+    var c={name:pick(FAM)+pick(GIVEN),age:0,sex:chance(.5)?'m':'f',lit:3+rnd(6),war:3+rnd(6),vir:3+rnd(6)};
+    G.family.kids.push(c);if(G.family.heir<0&&c.sex==='m')G.family.heir=G.family.kids.length-1;notes.push('왕비가 '+(c.sex==='m'?'왕자':'공주')+' '+c.name+'을(를) 낳았습니다.');log(1,'[가상] 왕실에 '+c.name+'이(가) 태어났다.');
+  }
+  /* 다른 국가의 독립 행동 */
+  var ks=KEYS.filter(function(x){return x!==G.k;});
+  ks.forEach(function(x){
+    var o=G.rel[x];o.pow=clamp(o.pow+rnd(9)-4+(chance(.05)?10:0),10,120);
+    o.rel=clamp(o.rel+(o.ally?2:0)+(o.war?-3:0)+rnd(5)-2,-100,100);
+    o.land=Math.max(5,o.land+rnd(3)-1);
+    if(chance(.1)){var y=pick(ks.concat([G.k]).filter(function(z){return z!==x;}));
+      if(y===G.k){if(!o.war&&o.rel<-20&&chance(.5)){o.war=true;notes.push('⚔ '+KD[x].name+'이(가) 우리에게 전쟁을 선포했습니다!');log(1,'[가상] '+KD[x].name+'이(가) 전쟁을 선포했다.');}}
+      else{var w=G.rel[y],win=o.pow>w.pow;if(win){o.land+=2;w.land=Math.max(5,w.land-2);notes.push(KD[x].name+'이(가) '+KD[y].name+'을(를) 공격해 이겼습니다.');}else{w.land+=1;o.land=Math.max(5,o.land-1);notes.push(KD[x].name+'이(가) '+KD[y].name+'을(를) 공격했으나 패했습니다.');}log(1,'[가상] '+KD[x].name+'과 '+KD[y].name+'의 전쟁이 있었다.');}}
+    if(o.war){ /* 전쟁 중 습격 */
+      var def=r.m*.4+bld('wall')*7+G.tech.arch*2;
+      if(chance(.35)){if(def<o.pow*.5){r.l=Math.max(0,r.l-1);r.p=clamp(r.p-3,0,100);notes.push(KD[x].name+'의 습격으로 변경이 피해를 입었습니다. (영토 -1, 민심 -3)');}else notes.push('성곽과 군대가 '+KD[x].name+'의 습격을 막아 냈습니다.');}
+      if(chance(.12)){o.war=false;notes.push(KD[x].name+'이(가) 스스로 휴전을 청해 왔습니다.');}
+    }
+  });
+  /* 동맹 효과 */
+  /* 연도 기록 */
+  UI.yearNotes=notes;
+  G.ap=2;
+}
+function checkEnd(){
+  var r=G.r,k=G.king;
+  if(r.l<=0)return endGame('영토를 모두 잃어 나라가 멸망했습니다.');
+  if(r.p<=0){G.cause='revolt';return kingDies('백성의 반란으로 쫓겨났습니다.','revolt');}
+  if(r.s<=0){G.unrest++;if(G.unrest>=2){G.cause='coup';return kingDies('귀족의 정변으로 폐위되었습니다.','coup');}}else G.unrest=0;
+  if(k.hp<=0)return kingDies(G.cause==='assassin'?'암살당했습니다.':G.cause==='poison'?'독살당했습니다.':'병으로 세상을 떠났습니다.',G.cause||'illness');
+  if(k.age>=55&&chance((k.age-50)*0.02))return kingDies('수명을 다해 세상을 떠났습니다.','natural');
+  return false;
+}
+function kingDies(cause,code){
+  var k=G.king;G.cause=code;var title=titleFor();
+  G.dynasty.push({num:k.num,name:k.name,reign:k.reign,age:k.age,title:title,wins:G.wins,losses:G.losses,land:G.r.l});
+  log(1,k.name+'왕이 '+cause+' ('+title+')');
+  /* 후계자 */
+  var kids=G.family.kids.filter(function(c){return c.age>=10;});
+  var heir=G.family.heir>=0?G.family.kids[G.family.heir]:null;
+  if(heir&&heir.age<10)heir=null;
+  if(!heir)heir=kids.filter(function(c){return c.sex==='m';})[0]||kids[0]||null;
+  if(code==='revolt'||code==='coup'){
+    if(heir&&chance(.5)){/* 후계자가 수습 */}else return endGame('왕조가 무너졌습니다. ('+cause+')');
+  }
+  var text,d='';
+  if(heir){
+    var stdiff=heir.lit+heir.war+heir.vir;
+    G.king={name:heir.name,age:heir.age,pers:pick(PERS),wis:clamp(Math.round(heir.lit*.8+rnd(3)),1,10),lead:clamp(Math.round(heir.war*.8+rnd(3)),1,10),pol:clamp(Math.round(heir.lit*.5+heir.vir*.4+rnd(3)),1,10),dip:clamp(3+rnd(6),1,10),cha:clamp(Math.round(heir.vir*.8+rnd(3)),1,10),amb:3+rnd(7),hp:90,fame:30+rnd(20),reign:0,num:k.num+1};
+    var kidsKept=G.family.kids.filter(function(c){return c!==heir;});
+    G.family.kids=kidsKept;G.family.heir=-1;
+    var challenge=(kidsKept.length>0&&G.r.s<50&&chance(.4));
+    if(challenge){applyFx({s:-8,k:-6});text='후계자가 즉위했으나 형제 사이에 왕위를 둘러싼 갈등이 일었습니다.';d='';}
+    else{applyFx({s:2});text='준비된 후계자가 순조롭게 왕위를 이었습니다.';}
+    G.family.queen={name:pick(FAM)+pick(GIVEN),age:heir.age-2+rnd(4),house:pick(['귀족','호족','왕족'])};
+  }else{
+    var d2=applyFx({s:-25,k:-20,p:-8});
+    G.king={name:pick(FAM)+pick(GIVEN),age:26+rnd(10),pers:pick(PERS),wis:3+rnd(6),lead:3+rnd(6),pol:3+rnd(6),dip:3+rnd(6),cha:3+rnd(6),amb:3+rnd(6),hp:85,fame:20,reign:0,num:k.num+1};
+    G.family.kids=[];G.family.heir=-1;G.family.queen=null;
+    text='후계자가 없어 먼 왕족이 왕위를 이었습니다. 왕권이 크게 흔들렸습니다.';d=d2;
+  }
+  G.wins=0;G.losses=0;G.landStart=G.r.l;G.unrest=0;G.cause='';G.ap=2;
+  UI.succ={oldName:k.name,cause:cause,reign:k.reign,title:title,text:text,d:d};
+  UI.view='succession';render();return true;
+}
+function endGame(text){
+  var title=G.dynasty.length?'왕조 '+G.dynasty.length+'대':'단명한 왕조';
+  var best=G.dynasty.length?G.dynasty.reduce(function(a,b){return (b.reign>a.reign)?b:a;}):null;
+  if(!G.dynasty.length||G.dynasty[G.dynasty.length-1].num!==G.king.num){G.dynasty.push({num:G.king.num,name:G.king.name,reign:G.king.reign,age:G.king.age,title:titleFor(),wins:G.wins,losses:G.losses,land:G.r.l});}
+  UI.end={text:text,title:(best?'가장 오래 다스린 왕: '+best.name+'('+best.reign+'년) · ':'')+title};
+  UI.view='ending';render();return true;
 }
 
-start();
+/* ---- 전쟁 해결 ---- */
+function resolveWar(strat){
+  var W=UI.war,o=G.rel[W.t],gen=G.gens[G.cmd]||{lead:3,wis:3},sn=G.season%4;
+  var me=G.r.m*.6+gen.lead*4+gen.wis*2+G.tech.mil*3+G.tech.iron*2+G.king.lead*2+bld('barracks')*3-G.fatigue*.3;
+  var foe=o.pow*.8+rnd(25)+(G.mode==='survival'?8:0);
+  var mod=0,terrain=rnd(11)-5,weather=(sn===3?-1:0)*4;
+  if(strat==='front'){mod=G.r.m>o.pow?8:-6;if(sn===3)mod-=6;}
+  if(strat==='siege'){mod=4+bld('wall')*0;G.r.f=Math.max(0,G.r.f-12);}
+  if(strat==='ambush'){mod=gen.wis*1.2-3+terrain*.5;}
+  if(strat==='raid'){mod=chance(.5)?14:-14;}
+  if(strat==='retreat'){mod=-2;}
+  if(strat==='supply'){mod=G.r.f>30?6:-4;}
+  if(strat==='fort'){mod=2+bld('wall')*3;}
+  var score=me+mod+terrain*.6+weather-foe;
+  var win=score>0,d,txt,post=null;
+  G.fatigue+=12;
+  if(win){
+    G.wins++;
+    var gain=(strat==='retreat'||strat==='fort')?2+rnd(2):4+rnd(5);
+    d=applyFx({m:-4-rnd(4),g:-6,p:-2});
+    o.pow=Math.max(10,o.pow-12);
+    txt='<b>승리!</b> '+KD[W.t].name+'와(과)의 전투에서 이겼습니다. ('+STRATS.filter(function(s){return s[0]===strat;})[0][1]+')';
+    post=[['영토를 병합한다','영토 +'+gain+', 관계 -15, 민심 -2'],['배상금을 받는다','국고 +'+(20+gain*5)+', 관계 -8'],['평화 조약을 맺는다','명성 +4, 관계 +10, 전쟁 종료']];
+    UI.wres={txt:txt,d:d,post:post,gain:gain,t:W.t};
+    log(1,'[가상] '+KD[W.t].name+'와(과) 싸워 승리했다.');
+  }else{
+    G.losses++;
+    d=applyFx({m:-10-rnd(6),p:-5,g:-10,l:strat==='raid'?-2:0,fame:-3});
+    txt='<b>패배…</b> 병력을 잃고 물러났습니다.'+(strat==='raid'?' 기습이 실패해 큰 피해를 입었습니다.':'');
+    UI.wres={txt:txt,d:d,post:null};
+    log(1,'[가상] '+KD[W.t].name+'와(과) 싸웠으나 패했다.');
+  }
+  o.war=true;
+  UI.view='warresult';render();
+}
+function warPost(i){
+  var R=UI.wres,o=G.rel[R.t],d;
+  if(i===0){d=applyFx({l:R.gain,p:-2});o.land=Math.max(5,o.land-R.gain);o.rel=clamp(o.rel-15,-100,100);G.r.l=Math.max(0,G.r.l);}
+  else if(i===1){d=applyFx({g:20+R.gain*5});o.rel=clamp(o.rel-8,-100,100);}
+  else{d=applyFx({fame:4});o.rel=clamp(o.rel+10,-100,100);o.war=false;}
+  log(1,'[가상] 전후 처리: '+R.post[i][0]);
+  UI.wres={txt:'전후 처리: <b>'+R.post[i][0]+'</b>',d:d,post:null};render();
+}
+
+/* ---- 액션 ---- */
+function dispatch(act,arg){
+  try{ return dispatch2(act,arg); }catch(e){ UI.msg='오류가 발생했습니다: '+e.message; render(); }
+}
+function dispatch2(act,arg){
+  var r=G&&G.r;
+  switch(act){
+    case 'mode':UI.mode=arg;render();return;
+    case 'newgame':newGame(UI.mode,arg);UI.view='main';UI.tab='kingdom';UI.region=null;UI.yearNotes=[];showAccession();return;
+    case 'begin':UI.view='main';render();return;
+    case 'load':if(load()){UI.view='main';render();}else{UI.msg='저장된 게임이 없습니다.';render();}return;
+    case 'save':UI.msg=save()?'💾 저장했습니다.':'저장에 실패했습니다(브라우저 설정 확인).';render();return;
+    case 'restart':G=null;UI.view='start';render();return;
+    case 'tab':UI.tab=arg;render();return;
+    case 'region':UI.region=arg;if(UI.view==='main'||UI.view==='start'){if(UI.view==='main')render();}return;
+    case 'econ':
+      if(!ap())break;
+      if(arg==='farm')applyFx({f:25+G.tech.agri*2,g:-8});
+      if(arg==='tax')applyFx({g:25,p:-6});
+      if(arg==='relief')applyFx({f:-20,p:9});
+      if(arg==='trade')applyFx({g:15+bld('market')*3+bld('port')*3});
+      UI.msg='경제 정책을 시행했습니다.';break;
+    case 'recruit':if(r.g<20){UI.msg='국고가 부족합니다.';break;}if(!ap())break;applyFx({g:-20,m:8,p:-3});UI.msg='병력을 모집했습니다.';break;
+    case 'train':if(!ap())break;applyFx({m:4+(bld('barracks')?2:0),f:-8});UI.msg='군사 훈련을 했습니다.';break;
+    case 'cmd':G.cmd=+arg;break;
+    case 'war':if(G.ap<2){UI.msg='전쟁에는 정사 기회 2회가 필요합니다.';break;}UI.war={stage:'target'};UI.view='war';render();return;
+    case 'wartarget':UI.war={stage:'strat',t:arg};render();return;
+    case 'warstrat':ap(2);resolveWar(arg);return;
+    case 'warpost':warPost(+arg);return;
+    case 'afterWar':case 'warcancel':UI.view='main';render();return;
+    case 'dip':{var p=arg.split('|'),t=p[1],o=G.rel[t],a=p[0];
+      if(a==='gift'){if(r.g<15){UI.msg='국고가 부족합니다.';break;}if(!ap())break;applyFx({g:-15});o.rel=clamp(o.rel+10,-100,100);UI.msg=KD[t].name+'에 선물을 보냈습니다.';}
+      else if(a==='ally'){if(!ap())break;var pr=.25+(o.rel+30)/200+G.king.dip*.03;if(chance(pr)){o.ally=true;o.rel=clamp(o.rel+15,-100,100);UI.msg=KD[t].name+'와(과) 동맹을 맺었습니다.';log(1,'[가상] '+KD[t].name+'와(과) 동맹을 맺었다.');}else UI.msg=KD[t].name+'이(가) 동맹을 거절했습니다.';}
+      else if(a==='marry'){if(!G.family.kids.length){UI.msg='혼인시킬 자녀가 없습니다.';break;}if(!ap())break;if(chance(.55+o.rel/200)){o.marry=true;o.ally=true;o.rel=clamp(o.rel+30,-100,100);UI.msg='혼인 동맹이 성사되었습니다.';log(1,'[가상] '+KD[t].name+'와(과) 혼인 동맹을 맺었다.');}else UI.msg='혼담이 거절되었습니다.';}
+      else if(a==='trade'){if(!ap())break;if(chance(.55+o.rel/200)){o.trade=true;UI.msg='무역 협정을 맺었습니다.';}else UI.msg='협정이 무산되었습니다.';}
+      else if(a==='declare'){if(!ap())break;o.war=true;o.ally=false;o.rel=clamp(o.rel-30,-100,100);UI.msg=KD[t].name+'에 전쟁을 선포했습니다.';log(1,'[가상] '+KD[t].name+'에 전쟁을 선포했다.');}
+      else if(a==='peace'){if(!ap())break;if(chance(.5+G.king.dip*.03)){o.war=false;UI.msg='평화 협상이 성공했습니다.';}else UI.msg='협상이 결렬되었습니다.';}
+      break;}
+    case 'pol':
+      if(!ap())break;
+      if(arg==='reform')applyFx({k:7,s:-3,g:-10});
+      if(arg==='reward')applyFx({s:6,g:-15});
+      if(arg==='purge'){applyFx({k:8,s:-6,p:-3});if(G.nobles.length>2&&chance(.5))G.nobles.splice(rnd(G.nobles.length),1);G.govs=[];}
+      UI.msg='정치 조치를 시행했습니다.';break;
+    case 'gov':{var gi=+arg,ix=G.govs.indexOf(gi);if(ix>=0)G.govs.splice(ix,1);else G.govs.push(gi);UI.msg='총독 임명을 바꿨습니다.';break;}
+    case 'royal':
+      if(arg==='marry'){if(!ap())break;G.family.queen={name:pick(FAM)+pick(GIVEN),age:18+rnd(8),house:pick(['귀족','호족','왕족'])};applyFx({s:3,k:2});UI.msg='왕비를 맞이했습니다.';}
+      if(arg==='child'){if(!ap())break;if(chance(.55)){var c={name:pick(FAM)+pick(GIVEN),age:0,sex:chance(.5)?'m':'f',lit:3+rnd(6),war:3+rnd(6),vir:3+rnd(6)};G.family.kids.push(c);if(G.family.heir<0&&c.sex==='m')G.family.heir=G.family.kids.length-1;UI.msg='새 '+(c.sex==='m'?'왕자':'공주')+' '+c.name+'이(가) 태어났습니다.';}else UI.msg='아직 경사는 없었습니다.';}
+      break;
+    case 'heir':G.family.heir=+arg;UI.msg='후계자를 정했습니다.';break;
+    case 'edu':{var q=arg.split('|'),c2=G.family.kids[+q[0]];if(!c2)break;if(!ap())break;c2[q[1]]=Math.min(10,c2[q[1]]+1);applyFx({g:-5});UI.msg=c2.name+' 교육을 시켰습니다.';break;}
+    case 'research':if(r.g<25){UI.msg='국고가 부족합니다.';break;}if(G.tech[arg]>=10){UI.msg='최고 단계입니다.';break;}if(!ap())break;applyFx({g:-25});G.tech[arg]++;UI.msg='연구에 성공했습니다.';break;
+    case 'build':{var b=BUILD.filter(function(x){return x[0]===arg;})[0];var cost=Math.round(b[2]*(1-G.tech.arch*0.02));if(r.g<cost){UI.msg='국고가 부족합니다.';break;}if(!ap())break;applyFx({g:-cost});G.builds[arg]=bld(arg)+1;if(arg==='palace')applyFx({k:3,fame:3});if(arg==='wall')applyFx({s:1});UI.msg=b[1]+'을(를) 지었습니다.';break;}
+    case 'endyear':
+      yearEnd();
+      if(checkEnd())return;
+      startEvent();return;
+    case 'choice':doChoice(+arg);return;
+    case 'afterEvent':
+      if(UI.yearNotes&&UI.yearNotes.length){UI.view='yearsum';showYear();return;}
+      if(checkEnd())return;UI.view='main';render();return;
+    case 'closeYear':if(checkEnd())return;UI.view='main';render();return;
+    case 'succnext':UI.view='main';UI.tab='kingdom';render();return;
+  }
+  render();
+}
+function showAccession(){
+  setStep(1);var K=KD[G.k],k=G.king;
+  show('<div class="card"><h2>👑 왕 즉위</h2><div class="speech">'+portrait(k.name,K.color,true,90)+'<div class="say"><b>'+K.name+'의 새로운 왕</b> '+esc(k.name)+'<br>나이 '+k.age+'세 · 성격: <b>'+k.pers+'</b><br>선왕이 세상을 떠나고, 당신이 '+K.name+'의 왕으로 즉위합니다. 모드: <b>'+{history:'역사 모드',free:'자유 역사 모드',survival:'생존 모드'}[G.mode]+'</b></div></div></div>'+
+  '<div class="card"><h2>왕의 능력치</h2><div class="grid g2">'+[['wis','지혜'],['lead','통솔'],['pol','정치력'],['dip','외교력'],['cha','매력'],['amb','야망']].map(function(a){return bar(a[1],k[a[0]]*10);}).join('')+bar('건강',k.hp)+bar('명성',k.fame)+'</div></div>'+
+  '<div class="card"><h2>나라의 처음 상태</h2>'+chips()+'<p class="note">한 해에 정사 기회가 2회 주어지고, 한 해를 넘기면 사건이 닥칩니다. 중요한 일은 모두 당신의 선택에 달려 있습니다.</p></div><button class="big" data-act="begin">통치를 시작한다</button>');
+}
+function showYear(){
+  setStep(2);
+  show('<div class="card"><h2>🗓 한 해의 정리 · '+seasonName()+'을(를) 맞으며</h2>'+chips()+'<ul>'+UI.yearNotes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul><button class="big" data-act="closeYear">다음 해를 시작한다</button></div>');
+}
+
+/* 이벤트 위임 */
+STAGE.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('[data-act]'):null;
+  if(!b||b.disabled)return;
+  var act=b.getAttribute('data-act'),arg=b.getAttribute('data-arg');
+  if(act==='region'){UI.region=arg;var el=document.getElementById('regionInfo');if(el&&G)el.innerHTML=regionInfo(arg);else if(!G){}return;}
+  dispatch(act,arg);
+});
+STAGE.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){var b=ev.target.closest?ev.target.closest('.region'):null;if(b){ev.preventDefault();b.dispatchEvent(new Event('click',{bubbles:true}));}}});
+
+/* showYear 뷰 연결 */
+var _view=view;view=function(){if(UI.view==='yearsum'){setStep(2);return '<div class="card"><h2>🗓 한 해의 정리</h2>'+chips()+'<ul>'+(UI.yearNotes||[]).map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul><button class="big" data-act="closeYear">다음 해를 시작한다</button></div>';}return _view();};
+
+window.__t2={dispatch:dispatch,get:function(){return {G:G,UI:UI};},html:function(){return STAGE.innerHTML;},eventCount:EV.length};
+render();
 })();
 </script>
 </body>
