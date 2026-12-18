@@ -3,19 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3모둠 결과물</title>
+<title>세종대왕의 칼퇴근 퀴즈</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fb;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#1f2a37;text-align:center}
-  main{padding:32px}
-  h1{font-size:2.2rem;margin:0 0 12px}
-  p{font-size:1.2rem;margin:6px 0;color:#4b5563}
+  :root{--ink:#2b1d12;--paper:#fbf1d9;--gold:#c9962b;--red:#b3392b;--green:#2f7d4f;--night:#1d2340}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#10142b;font-family:"Malgun Gothic",system-ui,sans-serif;color:var(--ink)}
+  #app{width:100%;max-width:520px;min-height:100vh;padding:12px;display:flex;flex-direction:column;background:linear-gradient(#1d2340,#2b3260 60%,#3b3f6e)}
+  .screen{display:none;flex:1;flex-direction:column;gap:12px}
+  .screen.on{display:flex}
+  .stage{background:var(--paper);border:4px solid var(--gold);border-radius:14px;padding:14px;text-align:center}
+  h1{margin:4px 0;font-size:1.7rem}
+  .scene{display:flex;justify-content:space-around;align-items:flex-end;font-size:4rem;margin:6px 0}
+  .scene small{display:block;font-size:.8rem}
+  .bubble{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;margin:8px 0;font-size:1.05rem;line-height:1.5}
+  button{font:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:12px;font-size:1.05rem;font-weight:700}
+  button:active{transform:translateY(1px)}
+  button.big{background:var(--gold);font-size:1.3rem;padding:14px}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  .hud{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+  .bar{flex:1;height:16px;background:#0006;border-radius:9px;overflow:hidden;border:2px solid #fff6}
+  .bar i{display:block;height:100%;width:100%;background:#ffd24a;transition:width .1s linear}
+  .bar i.low{background:#ff5a4a}
+  .hearts{letter-spacing:2px}
+  .round{color:#ffe6a0;text-align:center;font-weight:700}
+  .qbox{font-size:1.2rem;font-weight:700;line-height:1.5;min-height:6.5em;display:flex;align-items:center;justify-content:center}
+  .choices{display:grid;gap:10px}
+  .choices button.gone{visibility:hidden}
+  .choices button.right{background:#bfe8c9;border-color:var(--green)}
+  .choices button.wrong{background:#f6c2bb;border-color:var(--red)}
+  .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .items button{font-size:.95rem;padding:10px}
+  .king{font-size:3.2rem}
+  .verdict{font-size:1.5rem;font-weight:800}
+  .verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+  .fx{font-size:1rem;color:#555;min-height:1.4em}
+  .ending h2{margin:6px 0;font-size:1.6rem}
+  .note{color:#c9c9e0;font-size:.85rem;text-align:center}
+  .answerline{font-size:.95rem;color:#555;margin-top:6px}
 </style>
 </head>
 <body>
-<main>
-  <h1>3모둠</h1>
-  <p>아직 제작 전입니다.</p>
-  <p>설계서를 올리고 선생님의 승인을 기다려 주세요.</p>
-</main>
+<div id="app">
+
+  <section id="s-title" class="screen on">
+    <div class="stage">
+      <h1>🌙 집현전 야근 퀴즈</h1>
+      <div class="scene"><div>🧑‍🎓<small>학사</small></div><div>👑<small>세종대왕</small></div></div>
+      <div class="bubble"><b>학사:</b> 밤 12시가 넘었다… 이제 퇴근해야지.<br><b>세종대왕:</b> 아직 갈 길이 멀다! 과인과 퀴즈 대결을 하자꾸나.</div>
+      <div class="bubble" style="text-align:left;font-size:.95rem">
+        ✔ 총 15문제, 2지선다 · 문제당 제한 시간 10초<br>
+        ✔ 기회(♥) 3개 — 3번 틀리면 평생 야근!<br>
+        ✔ 🧑‍🎓 학사의 귓속말: 오답 하나를 가려 줘요 (2번)<br>
+        ✔ 🍖 고기 반찬 바치기: 시간 +5초 (2번)
+      </div>
+      <button class="big" id="start" style="width:100%">게임 시작</button>
+    </div>
+    <p class="note">주제: 세종대왕의 대표 업적 (훈민정음 · 집현전 · 과학 기구)</p>
+  </section>
+
+  <section id="s-quiz" class="screen">
+    <div class="hud"><span id="time">10</span><div class="bar"><i id="barfill"></i></div><span class="hearts" id="hearts">♥♥♥</span></div>
+    <div class="round"><span id="roundname"></span> · <span id="prog">1/15</span></div>
+    <div class="stage">
+      <div class="qbox" id="qtext"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+    <div class="items">
+      <button id="hint">🧑‍🎓 학사의 귓속말 (<span id="hintn">2</span>)</button>
+      <button id="meat">🍖 고기 반찬 (<span id="meatn">2</span>)</button>
+    </div>
+  </section>
+
+  <section id="s-judge" class="screen">
+    <div class="stage">
+      <div class="king" id="king">😊</div>
+      <div class="verdict" id="verdict"></div>
+      <div class="bubble" id="line"></div>
+      <div class="answerline" id="ans"></div>
+      <div class="fx" id="fx"></div>
+      <div class="hud" style="color:var(--ink);justify-content:center"><span id="hearts2" class="hearts"></span><span id="prog2"></span></div>
+      <button class="big" id="next" style="width:100%">다음 문제</button>
+    </div>
+  </section>
+
+  <section id="s-end" class="screen">
+    <div class="stage ending">
+      <div class="scene" id="endscene"></div>
+      <h2 id="endtitle"></h2>
+      <div class="bubble" id="endline"></div>
+      <div id="score" class="answerline"></div>
+      <button class="big" id="again" style="width:100%">다시 하기</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var Q=[
+    ["세종대왕이 백성들이 글을 쉽게 배우고 쓰도록 만든 글자의 이름은?","훈민정음(한글)","이두",0,"",1],
+    ["세종대왕이 학자들과 함께 학문을 연구하고 나라의 정책을 토론하던 기관은?","규장각","집현전",1,"",1],
+    ["해가 뜨고 지는 그림자의 위치로 시간을 잰 해시계의 이름은?","앙부일구","측우기",0,"",1],
+    ["비가 내린 양을 정확하게 측정하기 위해 만든 기구는?","자격루","측우기",1,"",1],
+    ["밤에도 스스로 종과 북을 쳐서 시간을 알려주는 물시계는?","자격루","혼천의",0,"",1],
+    ["훈민정음을 만든 뒤, 글자의 원리와 사용법을 설명해 펴낸 책은?","훈민정음 해례본","경국대전",0,"",2],
+    ["세종대왕이 음악을 정리하고 새로운 악보를 만들게 한 유산 중, 음의 높이와 길이를 기록한 악보는?","정간보","삼국사기",0,"",2],
+    ["우리나라 풍토에 맞는 농사법을 정리해 백성들에게 널리 보급한 농서는?","농사직설","동의보감",0,"",2],
+    ["북방의 여진족을 몰아내고 압록강·두만강 일대에 설치한 국방 기지는?","4군 6진","5도 양계",0,"",2],
+    ["다음 중 세종대왕 시대에 활약한 과학자·발명가가 아닌 사람은?","장영실","정약용",1,"정약용은 정조 시대의 실학자예요.",2],
+    ["훈민정음의 자음 기본자(ㄱ, ㄴ, ㅁ, ㅅ, ㅇ)는 무엇의 모양을 본떠 만들었을까요?","사람의 발음 기관","하늘·땅·사람(천지인)",0,"천지인은 모음 기본자 ㆍ, ㅡ, ㅣ의 원리예요.",3],
+    ["훈민정음을 처음 창제할 당시(반포 기준)의 기본 글자 수는 모두 몇 자였을까요?","24자","28자",1,"자음 17자, 모음 11자예요.",3],
+    ["세종대왕이 훈민정음을 반포한 해는 언제일까요?","1443년","1446년",1,"1443년 창제, 1446년 반포예요.",3],
+    ["조선의 수도 한양을 기준으로 하늘의 움직임을 계산해 만든 천문 역법서는?","칠정산","대동여지도",0,"",3],
+    ["훈민정음으로 지은 최초의 작품이자, 조선 왕조의 창업을 기린 노래는?","용비어천가","훈몽자회",0,"",3]
+  ];
+  var ROUND={1:"🟢 1라운드 · 몸풀기",2:"🟡 2라운드 · 본격 야근",3:"🔴 3라운드 · 퇴근 직전 마지막 관문"};
+  var OKLINES=["오호, 제법이구나! 다음 문제를 보자.","훌륭하군. 한 걸음 더 퇴근에 가까워졌어."];
+  var NOLINES=["이런! 다시 집현전으로 돌아가 복습하고 오너라!","오늘 퇴근은 글렀군..."];
+  var TIME=10, MAXLIFE=3;
+  var $=function(id){return document.getElementById(id)};
+  var idx,life,hints,meats,t,limit,timer,locked,wrongCount,okCount,order;
+
+  function show(id){
+    var s=document.querySelectorAll('.screen');
+    for(var i=0;i<s.length;i++)s[i].classList.remove('on');
+    $(id).classList.add('on');
+  }
+  function heartsText(){var h='';for(var i=0;i<MAXLIFE;i++)h+=i<life?'♥':'♡';return h}
+  function sound(ok){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+      var a=new C(),o=a.createOscillator(),g=a.createGain();
+      o.connect(g);g.connect(a.destination);
+      o.type='triangle';
+      var f=ok?[660,880]:[220,160],n=a.currentTime;
+      o.frequency.setValueAtTime(f[0],n);o.frequency.setValueAtTime(f[1],n+.15);
+      g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.35);
+      o.start(n);o.stop(n+.36);
+    }catch(e){}
+  }
+  function startGame(){
+    idx=0;life=MAXLIFE;hints=2;meats=2;wrongCount=0;okCount=0;
+    loadQ();
+  }
+  function loadQ(){
+    var q=Q[idx];locked=false;
+    $('roundname').textContent=ROUND[q[5]];
+    $('prog').textContent=(idx+1)+'/15';
+    $('hearts').textContent=heartsText();
+    $('qtext').textContent=q[0];
+    $('hintn').textContent=hints;$('meatn').textContent=meats;
+    $('hint').disabled=hints<1;$('meat').disabled=meats<1;
+    var c=$('choices');c.innerHTML='';
+    for(var i=0;i<2;i++){
+      var b=document.createElement('button');
+      b.textContent=(i?'② ':'① ')+q[1+i];
+      b.setAttribute('data-i',i);
+      b.onclick=(function(n){return function(){answer(n)}})(i);
+      c.appendChild(b);
+    }
+    limit=TIME;t=TIME;tick();
+    clearInterval(timer);
+    timer=setInterval(function(){
+      t-=0.1;tick();
+      if(t<=0){clearInterval(timer);answer(-1)}
+    },100);
+    show('s-quiz');
+  }
+  function tick(){
+    var v=Math.max(t,0);
+    $('time').textContent=Math.ceil(v);
+    var f=$('barfill');f.style.width=(v/limit*100)+'%';
+    f.className=v<=3?'low':'';
+  }
+  function answer(n){
+    if(locked)return;locked=true;clearInterval(timer);
+    var q=Q[idx],ok=(n===q[3]);
+    var btns=$('choices').children;
+    if(n>=0)btns[n].className=ok?'right':'wrong';
+    btns[q[3]].className='right';
+    if(ok){okCount++}else{life--;wrongCount++}
+    sound(ok);
+    setTimeout(function(){judge(ok,n===-1)},500);
+  }
+  function judge(ok,timeout){
+    var q=Q[idx];
+    $('king').textContent=ok?'😊':'😠';
+    var v=$('verdict');v.textContent=ok?'정답!':(timeout?'시간 초과!':'오답!');
+    v.className='verdict '+(ok?'ok':'no');
+    $('line').textContent=(ok?OKLINES:NOLINES)[idx%2];
+    $('ans').textContent='정답: '+(q[3]?'② ':'① ')+q[1+q[3]]+(q[4]?' — '+q[4]:'');
+    $('fx').textContent=ok?'':'기회가 하나 줄었습니다. 남은 기회 '+life+'개';
+    $('hearts2').textContent=heartsText();
+    $('prog2').textContent=(idx+1)+'/15';
+    var last=(!ok&&life<=0)||idx===Q.length-1;
+    $('next').textContent=last?'결과 보기':'다음 문제';
+    $('next').onclick=function(){last?end():(idx++,loadQ())};
+    show('s-judge');
+  }
+  function end(){
+    var win=life>0;
+    $('endscene').innerHTML=win?'<div>🧑‍🎓<small>학사</small></div><div>🏯<small>광화문</small></div><div>🌅</div>':'<div>🧑‍🎓<small>학사</small></div><div>📚<small>집현전 책상</small></div><div>👑</div>';
+    $('endtitle').textContent=win?'🎉 칼퇴근 성공!':'😵 집현전 평생 야근';
+    $('endline').textContent=win?'세종대왕: 훌륭하구나! 오늘은 광화문을 나서 퇴근하여라.':'세종대왕: 기회가 모두 사라졌구나. 내일도 집현전 책상 앞에서 보자꾸나.';
+    $('score').textContent='맞힌 문제 '+okCount+' / 15 · 틀린 횟수 '+wrongCount+'번';
+    sound(win);
+    show('s-end');
+  }
+  $('start').onclick=startGame;
+  $('again').onclick=function(){show('s-title')};
+  $('hint').onclick=function(){
+    if(locked||hints<1)return;
+    var q=Q[idx],btns=$('choices').children,w=q[3]?0:1;
+    if(btns[w].classList.contains('gone'))return;
+    btns[w].classList.add('gone');hints--;
+    $('hintn').textContent=hints;$('hint').disabled=hints<1;
+  };
+  $('meat').onclick=function(){
+    if(locked||meats<1)return;
+    meats--;t+=5;limit=Math.max(limit,t);
+    $('meatn').textContent=meats;$('meat').disabled=meats<1;tick();
+  };
+})();
+</script>
 </body>
 </html>
