@@ -3,19 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>6모둠 결과물</title>
+<title>6모둠 - 조선 시간여행 도구 찾기</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f7fb;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#1f2a37;text-align:center}
-  main{padding:32px}
-  h1{font-size:2.2rem;margin:0 0 12px}
-  p{font-size:1.2rem;margin:6px 0;color:#4b5563}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic",sans-serif;background:#3b2a1a;color:#3b2a1a}
+.wrap{max-width:900px;margin:0 auto;padding:12px}
+h1{color:#ffe9b0;font-size:1.4rem;margin:6px 0;text-align:center}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.bar button,.btn{background:#ffe9b0;border:2px solid #8a5a2b;border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer;font-family:inherit}
+.bar button.on{background:#e0a050;font-weight:bold}
+.score{color:#ffe9b0;text-align:center;font-size:1.05rem;margin:4px 0}
+.scene{position:relative;height:340px;border:4px solid #8a5a2b;border-radius:12px;overflow:hidden}
+.scene.kitchen{background:linear-gradient(#d9b98a 0 60%,#a9794a 60%)}
+.scene.yard{background:linear-gradient(#bfe3f2 0 55%,#8fbf6a 55%)}
+.scene.study{background:linear-gradient(#e8d9b5 0 62%,#b98c58 62%)}
+.scene.office{background:linear-gradient(#cfe0ea 0 50%,#c9b48a 50%)}
+.deco{position:absolute;font-size:2.4rem;opacity:.55;pointer-events:none}
+.item{position:absolute;font-size:2.6rem;background:none;border:none;cursor:pointer;padding:4px;transition:transform .15s;filter:saturate(.8)}
+.item:hover{transform:scale(1.2)}
+.item.found{opacity:.25;cursor:default;transform:none}
+.sq{display:flex;gap:10px;align-items:center;background:#fff3d6;border:3px solid #8a5a2b;border-radius:12px;padding:10px;margin:10px 0}
+.sq .face{font-size:2.4rem}
+.card{background:#fff3d6;border:3px solid #8a5a2b;border-radius:12px;padding:10px;margin:10px 0}
+.card h2{margin:0 0 6px;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.tool{background:#fff;border:2px solid #c9a36a;border-radius:8px;padding:8px;font-size:.9rem}
+.tool.empty{background:#e9dcc0;color:#9a8660;text-align:center}
+.tool b{display:block;font-size:1rem}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:5;padding:16px}
+.pop.show{display:flex}
+.pop .box{background:#fff3d6;border:4px solid #8a5a2b;border-radius:14px;padding:18px;max-width:380px;text-align:center}
+.pop .big{font-size:3.6rem}
+.pop h3{margin:6px 0}
+.pop p{line-height:1.5;margin:6px 0 12px}
 </style>
 </head>
 <body>
-<main>
-  <h1>6모둠</h1>
-  <p>아직 제작 전입니다.</p>
-  <p>설계서를 올리고 선생님의 승인을 기다려 주세요.</p>
-</main>
+<div class="wrap">
+  <h1>⏳ 조선 시간여행: 옛 도구를 찾아라!</h1>
+  <div class="score">찾은 도구 <b id="cnt">0</b> / <span id="total">0</span></div>
+  <div class="bar" id="tabs"></div>
+  <div class="scene" id="scene"></div>
+  <div class="sq"><div class="face">🐿️</div><div id="say">조선시대에 온 걸 환영해! 장면 속에 숨은 옛 도구를 눌러 봐. 찾을 때마다 이름과 설명을 알 수 있다람쥐!</div></div>
+  <div class="card"><h2>📖 내가 찾은 도구 도감</h2><div class="grid" id="book"></div></div>
+</div>
+
+<div class="pop" id="pop"><div class="box">
+  <div class="big" id="pIcon"></div>
+  <h3 id="pName"></h3>
+  <p id="pDesc"></p>
+  <button class="btn" id="pOk">확인</button>
+</div></div>
+
+<script>
+var SCENES = [
+  {id:"kitchen", name:"🍚 부엌", cls:"kitchen", deco:[["🔥",10,22],["🏠",70,8]], hint:"부엌에서는 곡식을 갈고 음식을 만들었다람쥐!"},
+  {id:"yard", name:"🌾 마당", cls:"yard", deco:[["🌳",8,10],["☁️",60,6]], hint:"마당에서는 일하는 도구가 많이 보인다람쥐!"},
+  {id:"study", name:"📚 사랑방", cls:"study", deco:[["🏮",80,8],["🪟",12,10]], hint:"공부하고 따뜻하게 지내던 방이다람쥐!"},
+  {id:"office", name:"🏛️ 관청", cls:"office", deco:[["☀️",75,6],["⛰️",8,12]], hint:"나라에서 쓰던 과학 도구가 숨어 있다람쥐!"}
+];
+var ITEMS = [
+  {id:"maetdol", s:"kitchen", icon:"⚙️", x:18, y:62, name:"맷돌", desc:"두 개의 돌 사이에 곡식을 넣고 돌려 가루로 만드는 도구. 콩, 밀, 녹두를 갈 때 썼어요."},
+  {id:"jeolgu", s:"kitchen", icon:"🪵", x:52, y:68, name:"절구", desc:"나무나 돌로 만든 통에 곡식을 넣고 공이로 찧어 껍질을 벗기거나 빻는 도구예요."},
+  {id:"gamasot", s:"kitchen", icon:"🍲", x:76, y:48, name:"가마솥", desc:"아궁이 위에 걸어 밥을 짓고 국을 끓이던 크고 두꺼운 쇠솥이에요."},
+  {id:"jige", s:"yard", icon:"🎒", x:20, y:60, name:"지게", desc:"등에 지고 무거운 짐을 나르던 도구. 'A' 모양의 나무틀이에요."},
+  {id:"mulle", s:"yard", icon:"🧵", x:48, y:66, name:"물레", desc:"목화솜에서 실을 뽑아내려고 돌리던 도구. 옷감의 시작이었어요."},
+  {id:"dadimi", s:"yard", icon:"🔨", x:78, y:62, name:"다듬이", desc:"빨래한 옷감을 방망이로 두드려 곱고 매끄럽게 만들던 도구예요."},
+  {id:"byeoru", s:"study", icon:"🖌️", x:22, y:66, name:"붓과 벼루", desc:"벼루에 먹을 갈아 붓으로 글씨를 쓰던 도구. 선비의 필수품이었어요."},
+  {id:"hwaro", s:"study", icon:"🔥", x:55, y:70, name:"화로", desc:"숯불을 담아 방을 데우거나 음식을 데우던 그릇이에요."},
+  {id:"gat", s:"study", icon:"🎩", x:80, y:40, name:"갓", desc:"조선시대 남자 어른이 외출할 때 쓰던 모자. 말총과 대나무로 만들었어요."},
+  {id:"angbu", s:"office", icon:"🌞", x:25, y:62, name:"앙부일구", desc:"세종대왕 때 만든 해시계. 가마솥 모양 안쪽에 그림자로 시각을 알려 줘요."},
+  {id:"cheukugi", s:"office", icon:"🌧️", x:55, y:66, name:"측우기", desc:"비가 내린 양을 재던 세계 최초의 강우량 측정 도구. 농사에 큰 도움이 됐어요."},
+  {id:"jagyeongnu", s:"office", icon:"⏰", x:80, y:50, name:"자격루", desc:"물이 흘러내리는 힘으로 스스로 종을 쳐서 시간을 알려 주던 물시계예요."}
+];
+var found = {};
+var cur = "kitchen";
+var $ = function(i){return document.getElementById(i)};
+
+function render(){
+  var sc = SCENES.filter(function(s){return s.id===cur})[0];
+  var el = $("scene");
+  el.className = "scene " + sc.cls;
+  el.innerHTML = "";
+  sc.deco.forEach(function(d){
+    var e = document.createElement("div");
+    e.className = "deco"; e.textContent = d[0];
+    e.style.left = d[1]+"%"; e.style.top = d[2]+"%";
+    el.appendChild(e);
+  });
+  ITEMS.filter(function(i){return i.s===cur}).forEach(function(it){
+    var b = document.createElement("button");
+    b.className = "item" + (found[it.id] ? " found" : "");
+    b.textContent = it.icon;
+    b.style.left = it.x+"%"; b.style.top = it.y+"%";
+    b.setAttribute("aria-label", found[it.id] ? it.name : "숨은 도구");
+    b.onclick = function(){ if(!found[it.id]) pick(it); };
+    el.appendChild(b);
+  });
+  var tabs = $("tabs"); tabs.innerHTML = "";
+  SCENES.forEach(function(s){
+    var n = ITEMS.filter(function(i){return i.s===s.id && found[i.id]}).length;
+    var t = ITEMS.filter(function(i){return i.s===s.id}).length;
+    var b = document.createElement("button");
+    b.className = s.id===cur ? "on" : "";
+    b.textContent = s.name + " " + n + "/" + t;
+    b.onclick = function(){ cur = s.id; $("say").textContent = s.hint; render(); };
+    tabs.appendChild(b);
+  });
+  var book = $("book"); book.innerHTML = "";
+  ITEMS.forEach(function(it){
+    var d = document.createElement("div");
+    if(found[it.id]){
+      d.className = "tool";
+      d.innerHTML = "<b>"+it.icon+" "+it.name+"</b>"+it.desc;
+    } else {
+      d.className = "tool empty";
+      d.textContent = "❓ 아직 못 찾았다람쥐";
+    }
+    book.appendChild(d);
+  });
+  var c = Object.keys(found).length;
+  $("cnt").textContent = c;
+  $("total").textContent = ITEMS.length;
+}
+
+function pick(it){
+  found[it.id] = true;
+  $("pIcon").textContent = it.icon;
+  $("pName").textContent = it.name;
+  $("pDesc").textContent = it.desc;
+  $("pop").className = "pop show";
+  var c = Object.keys(found).length;
+  $("say").textContent = c === ITEMS.length
+    ? "🎉 모든 도구를 찾았다람쥐! 너는 최고의 시간여행자야!"
+    : "'" + it.name + "' 발견! 앞으로 " + (ITEMS.length - c) + "개 남았다람쥐!";
+  render();
+}
+$("pOk").onclick = function(){ $("pop").className = "pop"; };
+render();
+</script>
 </body>
 </html>
